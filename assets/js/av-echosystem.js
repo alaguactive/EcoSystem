@@ -94,7 +94,7 @@ function bindinnerSidebarFeatures(data){
     <div class="d-flex align-items-center appFeatureRow">
       <div class="appFeature-info">
         <span>${data[j].screenTitle}</span>
-        <span>${data[j].screenPrice}</span>
+        <span>${data[j].priceSymbol} ${data[j].screenPrice}</span>
         <span>${data[j].developmentDuration}</span>
       </div>
       <div class="appFeature-actions">
