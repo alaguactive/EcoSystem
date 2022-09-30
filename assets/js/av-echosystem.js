@@ -51,7 +51,7 @@ function bindMainFeatures(result) {
     for(var x = 0; x < dataResult.length; x++) {
       console.log('data123', dataResult[x].image);
       mainFeatures += `
-      <div class="d-flex">
+      <div class="d-flex d-none" id="feature__${dataResult[x].screenId}">
         <div class="appScreen">
           ${bindImages(dataResult[x].image)}
         </div>
@@ -100,7 +100,7 @@ function bindinnerSidebarFeatures(data){
       <div class="appFeature-actions">
         <ul>
           <li>
-            <span>
+            <span onclick="viewFeature(${data[j].screenId});">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-eye"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
             </span>
           </li>
@@ -115,4 +115,9 @@ function bindinnerSidebarFeatures(data){
   }
   console.log(bindFeatureList);
   return bindFeatureList;
+}
+
+function viewFeature(featureId) {
+  $("#av__appMainFeaturesList > div").addClass('d-none')
+  $('#feature__'+featureId).removeClass('d-none');
 }
