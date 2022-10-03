@@ -1,0 +1,72 @@
+.av__appFeatureHead {
+    align-items: center;
+}
+.av__appFeatureHead img {
+    width: 20px;
+    height: 20px;
+    object-fit: cover;
+}
+.default-according .av__appFeatureBody .card-body {
+    padding: 15px 0;
+    border: none;
+}
+.default-according .card:hover {
+    box-shadow: none;
+}
+.av__appFeatureHead .btn {
+    padding: 0.375rem 1.75rem 0.375rem 1rem;
+}
+.page-wrapper.compact-wrapper .page-body-wrapper div.sidebar-wrapper .logo-wrapper {
+    padding: 10px 30px;
+}
+.page-wrapper.compact-wrapper .page-body-wrapper div.sidebar-wrapper .logo-icon-wrapper {
+    padding: 24px 30px;
+}
+.appFeature-info span {
+    display: flex;
+}
+.appFeature-actions {
+    display: flex;
+    align-items: center;
+}
+.appFeature-actions ul {
+    display: flex;
+    align-items: center;
+}
+.appFeature-actions ul li span {
+    border: 1px solid #dadada;
+    padding: 5px;
+    display: flex;
+    align-items: center;
+    margin: 0 5px;
+    transition: 0.5s all ease;
+    border-radius: 2px;
+    cursor: pointer;
+}
+.appFeature-actions ul li span svg path, .appFeature-actions ul li span svg circle, .appFeature-actions ul li span svg line,  .appFeature-actions ul li span svg polyline {
+    stroke: var(--theme-deafult);
+}
+.appFeature-actions ul li span:hover {
+    border: 1px solid var(--theme-deafult);
+    border-radius: 5px;
+}
+.appFeatureRow {
+    justify-content: space-between;
+    margin-bottom: 1px;
+    padding: 10px;
+    background: #ebebeb;
+    border-radius: 5px;
+}
+.page-wrapper.compact-wrapper .page-body-wrapper .page-body {
+    background: #dadada;
+}
+.appScreen img {
+    border: 3px solid #DFE0E6;
+    border-radius: 35px;
+    height: 100%;
+    max-height: 450px;
+}
+.screenInformations span,
+.screenInformations p {
+    display: block;
+}
