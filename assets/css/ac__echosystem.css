@@ -461,3 +461,13 @@
     height: 300px;
     width: 300px;
   }
+
+  #desktopRow{
+    display: flex;
+    justify-content: center;
+  }
+
+  .deskView{
+    display: flex;
+    justify-content: center;
+  }
