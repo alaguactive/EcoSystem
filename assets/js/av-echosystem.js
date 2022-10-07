@@ -190,7 +190,7 @@ function postAppFeatures() {
   var dataObject = {
     "color": "red",
     "features": featuresList
-  }
+  } 
 
   console.log(dataObject);
 
