@@ -44,7 +44,7 @@ var template = `<div class="customizer-links">
                 </li>
                 <li class="onhover-dropdown" style="background-color:green;" id="greenColor">
                     <a class="tb" href="javascript:void(0);">Green</a>
-                    <div class="onhover-show-div">
+                    <div class="onhover-show-div" id="greenColorDiv">
                         <h6 class="f-18 mb-0 dropdown-title">
                             <ul class="d-flex color-pallets_box my-3" id="greenpallet">
                                 <li style="background-color:#87E9A9;">
@@ -66,7 +66,7 @@ var template = `<div class="customizer-links">
                 </li>
                 <li class="onhover-dropdown" style="background-color:blue;" id="blueColor">
                     <a class="tb" href="javascript:void(0);">Blue</a>
-                    <div class="chat-dropdown onhover-show-div">
+                    <div class="onhover-show-div" id="blueColorDiv">
                         <h6 class="f-18 mb-0 dropdown-title">
                             <ul class="d-flex color-pallets_box my-3" id="bluepallet">
                                 <li style="background-color:#d0efff;">

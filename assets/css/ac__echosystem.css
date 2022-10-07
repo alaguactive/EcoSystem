@@ -79,10 +79,23 @@
     display: block;
 }
 
-.customizer-body {
-  overflow-y: hidden;
-
+.customizer-contain .customizer-body {
+  max-height: calc(100vh - 200px);
+  overflow: visible;
+  position: relative;
 }
+
+#greenColorDiv{
+  position: absolute;
+  left: -100px;
+}
+
+#blueColorDiv{
+  position: absolute;
+  left: -190px;
+  background-color: none;
+}
+
 .customizer-body .color-pallets li {
     margin: 10px 15px 0;
     border-radius: 50%;
@@ -427,4 +440,24 @@
       transform: scale(1.1);
       opacity: 0.7;
     }
+  }
+
+  @media only screen and (min-device-width: 1259px) and (max-device-width: 1456px) {
+    .appFeature-actions ul{
+      display: block;
+    }
+    .appFeature-actions li{
+      margin-bottom: 5px;
+    }
+  }
+
+  @media only screen and (min-device-width: 1199px) and (max-device-width: 1259px) {
+    .appFeature-actions ul{
+      display: none;
+    }
+  }
+
+  #qrscanner{
+    height: 300px;
+    width: 300px;
   }

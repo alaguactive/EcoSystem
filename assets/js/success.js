@@ -22,7 +22,7 @@ function donwloadApplication(data) {
 
   $.ajax(config).done(function (response) {
     $(".rocket").hide();
-    var htmlElement = `<img src="data:image/png;base64, ${response.data.qrImageUrl}" alt="" /><p class="my-3">DemoCode: <b>${response.data.demoCode}</b></p><p class="m-0">UserName: <b>${response.data.userName}</b></p><p>Password: <b>${response.data.password}</b></p>`;
+    var htmlElement = `<img src="data:image/png;base64, ${response.data.qrImageUrl}" id="qrscanner" class="img-fluid"  alt="" /><p class="my-3">DemoCode: <b>${response.data.demoCode}</b></p><p class="m-0">UserName: <b>${response.data.userName}</b></p><p>Password: <b>${response.data.password}</b></p>`;
     $('#av__QRDisplay').html(htmlElement);
   });
 }
