@@ -42,47 +42,51 @@ var template = `<div class="customizer-links">
                         </h6>
                     </div>
                 </li>
-
-                <li class="onhover-dropdown" style="background-color:red;" id="redColor">
-                    <a class="tb" href="javascript:void(0);">Red</a> 
-                </li><li style="background-color:green;" id="greenColor">
-                    <a class="tb" href="javascript:void(0);">Green</a> 
-                </li><li style="background-color:blue;" id="blueColor">
-                    <a class="tb" href="javascript:void(0);">Blue</a> 
+                <li class="onhover-dropdown" style="background-color:green;" id="greenColor">
+                    <a class="tb" href="javascript:void(0);">Green</a>
+                    <div class="onhover-show-div">
+                        <h6 class="f-18 mb-0 dropdown-title">
+                            <ul class="d-flex color-pallets_box my-3" id="greenpallet">
+                                <li style="background-color:#87E9A9;">
+                                    <a class="tb" href="javascript:void(0);">#87E9A9</a> 
+                                </li><li style="background-color:#3FC283;">
+                                    <a class="tb" href="javascript:void(0);">#3FC283</a> 
+                                </li><li style="background-color:#067a52;">
+                                    <a class="tb" href="javascript:void(0);">#067a52</a> 
+                                </li>
+                                <li style="background-color:#046645;">
+                                    <a class="tb" href="javascript:void(0);">#046645</a> 
+                                </li>
+                                <li style="background-color:#0F4F34;">
+                                    <a class="tb" href="javascript:void(0);">#0F4F34</a> 
+                                </li>
+                            </ul>
+                        </h6>
+                    </div>
                 </li>
-            </ul>
-            
-            
-            <ul class="d-flex color-pallets_box my-3" id="greenpallet">
-                <li style="background-color:#87E9A9;">
-                    <a class="tb" href="javascript:void(0);">#87E9A9</a> 
-                </li><li style="background-color:#3FC283;">
-                    <a class="tb" href="javascript:void(0);">#3FC283</a> 
-                </li><li style="background-color:#067a52;">
-                    <a class="tb" href="javascript:void(0);">#067a52</a> 
+                <li class="onhover-dropdown" style="background-color:blue;" id="blueColor">
+                    <a class="tb" href="javascript:void(0);">Blue</a>
+                    <div class="chat-dropdown onhover-show-div">
+                        <h6 class="f-18 mb-0 dropdown-title">
+                            <ul class="d-flex color-pallets_box my-3" id="bluepallet">
+                                <li style="background-color:#d0efff;">
+                                    <a class="tb" href="javascript:void(0);">#d0efff</a> 
+                                </li><li style="background-color:#2a9df4;">
+                                    <a class="tb" href="javascript:void(0);">#2a9df4</a> 
+                                </li><li style="background-color:#187bcd;">
+                                    <a class="tb" href="javascript:void(0);">#187bcd</a> 
+                                </li>
+                                <li style="background-color:#1167b1;">
+                                    <a class="tb" href="javascript:void(0);">#1167b1</a> 
+                                </li>
+                                <li style="background-color:#03254c;">
+                                    <a class="tb" href="javascript:void(0);">#03254c</a> 
+                                </li>
+                            </ul>
+                        </h6>
+                    </div>
                 </li>
-                <li style="background-color:#046645;">
-                    <a class="tb" href="javascript:void(0);">#046645</a> 
-                </li>
-                <li style="background-color:#0F4F34;">
-                    <a class="tb" href="javascript:void(0);">#0F4F34</a> 
-                </li>
-            </ul>
-            <ul class="d-flex color-pallets_box my-3" id="bluepallet">
-                <li style="background-color:#d0efff;">
-                    <a class="tb" href="javascript:void(0);">#d0efff</a> 
-                </li><li style="background-color:#2a9df4;">
-                    <a class="tb" href="javascript:void(0);">#2a9df4</a> 
-                </li><li style="background-color:#187bcd;">
-                    <a class="tb" href="javascript:void(0);">#187bcd</a> 
-                </li>
-                <li style="background-color:#1167b1;">
-                    <a class="tb" href="javascript:void(0);">#1167b1</a> 
-                </li>
-                <li style="background-color:#03254c;">
-                    <a class="tb" href="javascript:void(0);">#03254c</a> 
-                </li>
-            </ul>
+            </ul> 
         </div>
     </div>
 </div>
