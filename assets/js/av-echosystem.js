@@ -196,21 +196,54 @@ function postAppFeatures() {
     "features": featuresList
   }
 
-  console.log(dataObject);
+    console.log(dataObject);
+    data = JSON.stringify(dataObject);
+    var ajaxHeaders = {
+        "Ocp-Apim-Subscription-Key": "5dc6b7a3747f440791a6b4ff55e5348b"
+        //, 'Access-Control-Allow-Origin': '*', "referrerPolicy": 'no-referrer-when-downgrade'
+    };
 
-  var settings = {
-    url: "https://bofinapp-uat-apim.azure-api.net/features/list?emailId=selvaraj@activevertex.co.in&requestType=1",
-    method: "POST",
-    data: dataObject,
-    timeout: 0,
-    headers: {
-      "Ocp-Apim-Subscription-Key": "5dc6b7a3747f440791a6b4ff55e5348b",
-    },
-  };
+    $.ajax({
+        type: "POST",
+        headers: ajaxHeaders,
+        url: "https://bofinapp-uat-apiapp.azurewebsites.net/features/list?emailId=selvaraj@activevertex.co.in&requestType=1",
+        dataType: "json",
+        data: data,
+        contentType: "application/json; charset=utf-8",
+        success: function (result) {
+            if (result.httpstatusCode == 200) {
 
-  $.ajax(settings).done(function (response) {
-    var data = response.data.referenceId;
-    localStorage.setItem('appReferenceId', data);
-    window.location = 'serviceproviders.html';
-  });
+                var data = result.data.referenceId;
+                localStorage.setItem('appReferenceId', data);
+                window.location = 'serviceproviders.html';
+                //$("#btnUnlock").addClass('d-none');
+                //$("#unlockSuccess").removeClass('d-none');
+                //$("#spnUnlockSuccess").html(result.userMessage);
+                //GetAllTransaction();
+            } else {
+                $("#unlockError").removeClass('d-none');
+                $("#spnUnlockError").html(result.userMessage);
+            }
+        },
+        error: function (xhr, status, error) {
+            console.log("Result: " + status + " " + error + " " + xhr.status + " " + xhr.statusText);
+        }
+    }); 
+
+  //var settings = {
+  //  url: "https://bofinapp-uat-apim.azure-api.net/features/list?emailId=selvaraj@activevertex.co.in&requestType=1",
+  //  method: "POST",
+  //    data: dataObject, dataType: "json",
+  //    contentType: "application/json; charset=utf-8",
+  //  timeout: 0,
+  //  headers: {
+  //    "Ocp-Apim-Subscription-Key": "5dc6b7a3747f440791a6b4ff55e5348b",
+  //  },
+  //};
+
+  //$.ajax(settings).done(function (response) {
+  //  var data = response.data.referenceId;
+  //  localStorage.setItem('appReferenceId', data);
+  //  window.location = 'serviceproviders.html';
+  //});
 }

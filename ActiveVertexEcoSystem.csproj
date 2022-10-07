@@ -1014,6 +1014,7 @@
     <Content Include="assets\images\login\4.jpg" />
     <Content Include="assets\images\login\icon.png" />
     <Content Include="assets\images\login\login_bg.jpg" />
+    <Content Include="assets\images\logo\favicon.png" />
     <Content Include="assets\images\logo\login.png" />
     <Content Include="assets\images\logo\logo-icon.png" />
     <Content Include="assets\images\logo\logo-old.png" />
@@ -1801,6 +1802,7 @@
     <Content Include="assets\js\select2\select2.full.min.js" />
     <Content Include="assets\js\sidebar-menu.js" />
     <Content Include="assets\js\sticky\sticky.js" />
+    <Content Include="assets\js\success.js" />
     <Content Include="assets\js\support-ticket-custom.js" />
     <Content Include="assets\js\sweet-alert\app.js" />
     <Content Include="assets\js\sweet-alert\sweetalert.min.js" />
@@ -1839,8 +1841,11 @@
     <Content Include="assets\pug\pages\theme\dist\chart-widget.html" />
     <Content Include="assets\video\auth-bg.mp4" />
     <Content Include="forms\appfeature.html" />
+    <Content Include="forms\home.html" />
     <Content Include="forms\index.html" />
-    <Content Include="forms\providers.html" />
+    <Content Include="forms\platformservices.html" />
+    <Content Include="forms\serviceproviders.html" />
+    <Content Include="forms\success.html" />
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
