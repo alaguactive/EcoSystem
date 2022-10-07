@@ -207,6 +207,6 @@ function postAppFeatures() {
   $.ajax(settings).done(function (response) {
     var data = response.data.referenceId;
     localStorage.setItem('appReferenceId', data);
-    window.location = 'providers.html';
+    window.location = 'serviceproviders.html';
   });
 }

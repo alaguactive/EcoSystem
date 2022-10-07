@@ -21,6 +21,29 @@ var template = `<div class="customizer-links">
         <div class="tab-pane fade" id="c-pills-layouts" role="tabpanel" aria-labelledby="c-pills-layouts-tab">
             <ul class="d-flex color-pallets">
                 <li class="onhover-dropdown" style="background-color:red;" id="redColor">
+                    <a class="tb" href="javascript:void(0);">Red</a>
+                    <div class="chat-dropdown onhover-show-div">
+                        <h6 class="f-18 mb-0 dropdown-title">
+                            <ul class="d-flex color-pallets_box my-3" id="redpallet">
+                                <li style="background-color:#fbedeb;">
+                                <a class="tb" href="javascript:void(0);">#fbedeb</a> 
+                                </li><li style="background-color:#efb3ab;">
+                                <a class="tb" href="javascript:void(0);">#efb3ab</a> 
+                                </li><li style="background-color:#ef7564;">
+                                <a class="tb" href="javascript:void(0);">#ef7564</a> 
+                                </li>
+                                <li style="background-color:#cf513d;">
+                                    <a class="tb" href="javascript:void(0);">#cf513d</a> 
+                                </li>
+                                <li style="background-color:#933b27;">
+                                    <a class="tb" href="javascript:void(0);">#933b27</a> 
+                                </li>
+                            </ul>
+                        </h6>
+                    </div>
+                </li>
+
+                <li class="onhover-dropdown" style="background-color:red;" id="redColor">
                     <a class="tb" href="javascript:void(0);">Red</a> 
                 </li><li style="background-color:green;" id="greenColor">
                     <a class="tb" href="javascript:void(0);">Green</a> 
@@ -28,57 +51,8 @@ var template = `<div class="customizer-links">
                     <a class="tb" href="javascript:void(0);">Blue</a> 
                 </li>
             </ul>
-            <li class="onhover-dropdown" style="background-color:red;" id="redColor">
-                <a class="tb" href="javascript:void(0);">Red</a>
-                <div class="chat-dropdown onhover-show-div">
-                  <h6 class="f-18 mb-0 dropdown-title">Messages</h6>
-                  <ul class="py-0">
-                    <li>
-                      <div class="media"><img class="img-fluid b-r-5 me-2" src="../assets/images/user/1.jpg" alt="">
-                        <div class="media-body">
-                          <h6>Teressa</h6>
-                          <p>Reference site about Lorem Ipsum, give information on its origins.</p>
-                          <p class="f-8 font-primary mb-0">3 hours ago</p>
-                        </div><span class="badge rounded-circle badge-primary">2</span>
-                      </div>
-                    </li>
-                    <li>
-                      <div class="media"><img class="img-fluid b-r-5 me-2" src="../assets/images/user/2.jpg" alt="">
-                        <div class="media-body">
-                          <h6>Kori Thomas</h6>
-                          <p>Lorem Ipsum is simply dummy give information on its origins....</p>
-                          <p class="f-8 font-primary mb-0">1 hr ago</p>
-                        </div><span class="badge rounded-circle badge-primary">2</span>
-                      </div>
-                    </li>
-                    <li>
-                      <div class="media"><img class="img-fluid b-r-5 me-2" src="../assets/images/user/14.png" alt="">
-                        <div class="media-body">
-                          <h6>Ain Chavez</h6>
-                          <p>Lorem Ipsum is simply dummy...</p>
-                          <p class="f-8 font-primary mb-0">32 mins ago</p>
-                        </div><span class="badge rounded-circle badge-primary">2</span>
-                      </div>
-                    </li>
-                    <li class="text-center"> <a class="f-w-700" href="#" data-bs-original-title="" title="">View All     </a></li>
-                  </ul>
-                </div>
-              </li>
-            <ul class="d-flex color-pallets_box my-3" id="redpallet">
-                <li style="background-color:#fbedeb;">
-                    <a class="tb" href="javascript:void(0);">#fbedeb</a> 
-                </li><li style="background-color:#efb3ab;">
-                    <a class="tb" href="javascript:void(0);">#efb3ab</a> 
-                </li><li style="background-color:#ef7564;">
-                    <a class="tb" href="javascript:void(0);">#ef7564</a> 
-                </li>
-                <li style="background-color:#cf513d;">
-                    <a class="tb" href="javascript:void(0);">#cf513d</a> 
-                </li>
-                <li style="background-color:#933b27;">
-                    <a class="tb" href="javascript:void(0);">#933b27</a> 
-                </li>
-            </ul>
+            
+            
             <ul class="d-flex color-pallets_box my-3" id="greenpallet">
                 <li style="background-color:#87E9A9;">
                     <a class="tb" href="javascript:void(0);">#87E9A9</a> 
