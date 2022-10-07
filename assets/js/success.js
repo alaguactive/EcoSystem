@@ -4,7 +4,7 @@ $(function () {
 });
 
 function donwloadApplication(data) {
-    var dataObject = { "referenceId": data };
+    var dataObject = { "referenceId": data,"device":"android" };
     data = JSON.stringify(dataObject);
 
   var config = {
