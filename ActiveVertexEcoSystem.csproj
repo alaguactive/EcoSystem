@@ -1014,6 +1014,7 @@
     <Content Include="assets\images\login\4.jpg" />
     <Content Include="assets\images\login\icon.png" />
     <Content Include="assets\images\login\login_bg.jpg" />
+    <Content Include="assets\images\logo\ActiveVertex.jpg" />
     <Content Include="assets\images\logo\favicon.png" />
     <Content Include="assets\images\logo\login.png" />
     <Content Include="assets\images\logo\logo-icon.png" />
