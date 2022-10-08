@@ -1,10 +1,7 @@
-$(function () {
-  var appReferenceId = localStorage.getItem('appReferenceId');
-  donwloadApplication(appReferenceId);
-});
 
-function donwloadApplication(data) {
-    var dataObject = { "referenceId": data,"device":"android" };
+
+function downloadApplication(appReferenceId, device) {
+    var dataObject = { "referenceId": appReferenceId,"device": device };
     data = JSON.stringify(dataObject);
 
   var config = {
@@ -22,7 +19,45 @@ function donwloadApplication(data) {
 
   $.ajax(config).done(function (response) {
     $(".rocket").hide();
-    var htmlElement = `<img src="data:image/png;base64, ${response.data.qrImageUrl}" alt="" /><p class="my-3">DemoCode: <b>${response.data.demoCode}</b></p><p class="m-0">UserName: <b>${response.data.userName}</b></p><p>Password: <b>${response.data.password}</b></p>`;
+    var htmlElement = `<img src="data:image/png;base64, ${response.data.qrImageUrl}" id="qrscanner" class="img-fluid"  alt="" />
+    <div class="row" id="qrscan">
+    <div class="col-md-6">
+    <div class="card-body">
+    <form class="theme-form">
+      <div class="mb-3 row labelItem">
+        <label class="col-sm-5 col-form-label text-end" for="inputEmail3">DemoCode</label>
+        <div class="col-sm-7">
+          <input class="form-control formControlWidth" id="inputEmail3" type="email" value= ${response.data.demoCode} placeholder="Email" data-bs-original-title="" title="">
+        </div>
+      </div>
+      <div class="mb-3 row labelItem">
+        <label class="col-sm-5 col-form-label text-end" for="inputEmail3">UserName</label>
+        <div class="col-sm-7">
+          <input class="form-control formControlWidth" id="inputEmail3" type="email" value=${response.data.userName} placeholder="Email" data-bs-original-title="" title="">
+        </div>
+      </div>
+      <div class="mb-3 row labelItem">
+        <label class="col-sm-5 col-form-label text-end" for="inputEmail3">Password</label>
+        <div class="col-sm-7">
+          <input class="form-control formControlWidth" id="inputEmail3" type="email" value=${response.data.password} placeholder="Email" autocomplete="off" data-bs-original-title="" title="">
+        </div>
+      </div>
+    </form>
+    </div>
+    </div>
+    </div>`;
     $('#av__QRDisplay').html(htmlElement);
   });
 }
+
+$(function () {
+  downloadApplication(localStorage.getItem('appReferenceId'),'android');
+  $("#android_button").on("click", function () {
+    var appReferenceId = localStorage.getItem('appReferenceId');
+    downloadApplication(appReferenceId,'android');
+  });
+  $("#apple_button").on("click", function () {
+    var appReferenceId = localStorage.getItem('appReferenceId');
+    downloadApplication(appReferenceId,'apple');
+  });
+});
