@@ -100,21 +100,23 @@ function bindinnerSidebarFeatures(data) {
   for (var j = 0; j < data.length; j++) {
     var featureAvailability = "";
     var featureActions = "";
-    var heaven = document.querySelector(".iconAvailability");
+    var heaven = document.querySelector("#iconAvailability");
     console.log(heaven);
-    if (data) {
+    console.log("data:" + data[j].icon);
+    
+    if (!data[j].isVisible) {
       console.log(featureAvailability);
-      featureAvailability = `<img class="iconAvailability" src="${data[j].icon}" alt="" />`;
+      featureAvailability = `<img class="iconAvailability" id="iconAvailability__${data[j].screenId}" src="${data[j].icon}" alt="" />`;
       featureActions = `<li>
       <span>
       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-plus"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
       </span>
     </li>`;
-      
+    console.log(data[j].icon);
   // console.log(data[j].icon);
     } else {
-      featureAvailability = `<div class="form-check checkbox checkbox-solid-primary">
-      <input class="form-check-input" id="av__FeatureCheck${x}" type="checkbox" checked="${data[j].isVisible}" data-bs-original-title="" title="" />
+      featureAvailability = `<div class="form-check checkbox checkbox-solid-primary" id="checkbox">
+      <input class="form-check-input" id="av__FeatureCheck${x}" onchange="checkboxFunction()" type="checkbox" checked="${data[j].isVisible}" data-bs-original-title="" title="" />
       <label class="form-check-label" for="av__FeatureCheck${x}"></label>
     </div>`;
       featureActions = `<li>
@@ -152,6 +154,10 @@ function bindinnerSidebarFeatures(data) {
   }
   console.log(bindFeatureList);
   return bindFeatureList;
+}
+
+function checkboxFunction(data){
+
 }
 
 function viewFeature(featureId) {
@@ -247,3 +253,29 @@ function postAppFeatures() {
   //  window.location = 'serviceproviders.html';
   //});
 }
+
+
+// switch(data[j].icon.checked) {
+//   case x:
+//     console.log(featureAvailability);
+//     featureAvailability = `<img class="iconAvailability" src="${data[j].icon}" alt="" />`;
+//     featureActions = `<li>
+//     <span>
+//     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-plus"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+//     </span>
+//     </li>`;
+//     break;
+//   case data[j].isVisible:
+//     featureAvailability = `<div class="form-check checkbox checkbox-solid-primary" id="checkbox">
+//     <input class="form-check-input" id="av__FeatureCheck${x}" type="checkbox" checked="${data[j].isVisible}" data-bs-original-title="" title="" />
+//     <label class="form-check-label" for="av__FeatureCheck${x}"></label>
+//     </div>`;
+//     featureActions = `<li>
+//     <span>
+//     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-trash-2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+//     </span>
+//     </li>`;
+//     break;
+//   default:
+//     console.log("Switch Statement Test")
+// }
