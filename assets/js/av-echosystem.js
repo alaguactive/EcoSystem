@@ -61,6 +61,22 @@ function bindSidebarFeatures(result) {
   }
 }
 
+function addSelectedFeatures(result){
+  var selectedFeatures = "";
+  for (var i = 0; i < result.length; i++) {
+    var dataResult = result[i].data;
+    for (var x = 0; x < dataResult.length; x++) {
+      console.log("data123", dataResult[x].image);
+      selectedFeatures += `
+      <div class="d-flex d-none" id="feature__${dataResult[x].screenId}">
+        <div class="appScreen">
+          ${bindImages(dataResult[x].image)}
+        </div>
+      </div>`
+    }
+  }
+}
+
 function bindMainFeatures(result) {
   var mainFeatures = "";
   for (var i = 0; i < result.length; i++) {
@@ -102,7 +118,7 @@ function bindinnerSidebarFeatures(data) {
     var featureActions = "";
     var heaven = document.querySelector(".iconAvailability");
     console.log(heaven);
-    if (true) {
+    if (data) {
       console.log(featureAvailability);
       featureAvailability = `<img class="iconAvailability" src="${data[j].icon}" alt="" />`;
       featureActions = `<li>
@@ -157,6 +173,7 @@ function bindinnerSidebarFeatures(data) {
 function viewFeature(featureId) {
   $("#av__appMainFeaturesList > div").addClass("d-none");
   $("#feature__" + featureId).removeClass("d-none");
+  $("#av__appMainFeaturesList > div").addClass("d-none");
 }
 
 function postAppFeatures() {

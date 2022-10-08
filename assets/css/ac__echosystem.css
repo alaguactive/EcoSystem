@@ -471,3 +471,24 @@
     display: flex;
     justify-content: center;
   }
+
+  .phonePreview .row{
+    display: flex;
+    justify-content: center;
+  }
+
+  #qrscan{
+    display: flex;
+    justify-content: center;
+    font-weight: 500;
+  }
+
+  .formControlWidth{
+    display: flex;
+    width: 60%;
+  }
+
+  .labelItem{
+    display: flex;
+    align-items: center;
+  }
