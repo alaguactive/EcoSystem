@@ -72,9 +72,10 @@ function addSelectedFeatures(result){
         <div class="appScreen">
           ${bindImages(dataResult[x].image)}
         </div>
-      </div>`
+      </div>`;
     }
   }
+  $("#av__addedFeaturesList").append(selectedFeatures);
 }
 
 function bindMainFeatures(result) {
@@ -173,7 +174,7 @@ function bindinnerSidebarFeatures(data) {
 function viewFeature(featureId) {
   $("#av__appMainFeaturesList > div").addClass("d-none");
   $("#feature__" + featureId).removeClass("d-none");
-  $("#av__appMainFeaturesList > div").addClass("d-none");
+  $("#av__addedFeaturesList > div").addClass("d-none");
 }
 
 function postAppFeatures() {
