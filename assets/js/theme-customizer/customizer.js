@@ -25,18 +25,19 @@ var template = `<div class="customizer-links">
                     <div class="chat-dropdown onhover-show-div">
                         <h6 class="f-18 mb-0 dropdown-title">
                             <ul class="d-flex color-pallets_box my-3" id="redpallet">
-                                <li style="background-color:#fbedeb;">
-                                <a class="tb" href="javascript:void(0);">#fbedeb</a> 
-                                </li><li style="background-color:#efb3ab;">
+                                <li style="background-color:#efb3ab;">
                                 <a class="tb" href="javascript:void(0);">#efb3ab</a> 
+                                </li>
+                                <li style="background-color:#fa8072;">
+                                <a class="tb" href="javascript:void(0);">#fa8072</a> 
                                 </li><li style="background-color:#ef7564;">
                                 <a class="tb" href="javascript:void(0);">#ef7564</a> 
                                 </li>
                                 <li style="background-color:#cf513d;">
                                     <a class="tb" href="javascript:void(0);">#cf513d</a> 
                                 </li>
-                                <li style="background-color:#933b27;">
-                                    <a class="tb" href="javascript:void(0);">#933b27</a> 
+                                <li style="background-color:#ff0800;">
+                                    <a class="tb" href="javascript:void(0);">#ff0800</a> 
                                 </li>
                             </ul>
                         </h6>
