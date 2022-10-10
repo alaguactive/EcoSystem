@@ -106,11 +106,11 @@ function bindinnerSidebarFeatures(data) {
       if (data[j].isVisible) {
         // var checkbox = document.querySelector(`#av__FeatureCheck${x}`)
         featureAvailability = `<div class="form-check checkbox checkbox-solid-primary" id="checkbox">
-        <input class="form-check-input" id="av__FeatureCheck${x}" type="checkbox" checked="${data[j].isVisible}" data-bs-original-title="" title="" />
+        <input class="form-check-input" onchange="removeFeature(this, true)" id="av__FeatureCheck${x}" type="checkbox" checked="${data[j].isVisible}" data-bs-original-title="" title="" />
         <label class="form-check-label" for="av__FeatureCheck${x}"></label>
         </div>`;
-          featureActions = `<li>
-        <span id="deleteFunction">
+          featureActions = `<li class="feature__delete">
+        <span onclick="removeFeature(this, false)">
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-trash-2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
         </span>
         </li>`;
@@ -133,6 +133,7 @@ function bindinnerSidebarFeatures(data) {
       <input type="hidden" class="featureScreenId" name="featureScreenId" value="${data[j].screenId}" />
       <input type="hidden" class="featureScreenName" name="featureScreenName" value="${data[j].screenTitle}" />
       <input type="hidden" class="featureScreenDescription" name="featureScreenDescription" value="${data[j].screenDescription}" />
+      <input type="hidden" class="featurIcons" name="featurIcons" value="${data[j].icon}" />
       </div>
       <div class="appFeature-info">
         <span>${data[j].screenTitle}</span>
@@ -158,6 +159,15 @@ function bindinnerSidebarFeatures(data) {
 
 function checkboxFunction(data){
 
+function addSelectedFunction(data) {
+        console.log(featureAvailability);
+        featureAvailability = `<img class="iconAvailability" id="iconAvailability__${data[j].screenId}" src="${data[j].icon}" alt="" />`;
+        featureActions = `<li>
+        <span>
+        <svg id="plusFunction" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-plus"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+        </span>
+        </li>`;
+        console.log(data[j].icon);
 }
 
 function viewFeature(featureId) {
@@ -279,3 +289,23 @@ function postAppFeatures() {
 //   default:
 //     console.log("Switch Statement Test")
 // }
+
+
+function removeFeature(current, value) { alert(value);
+  if(value) {
+    console.log(current);
+    if($(current).prop("checked")) {
+      $(current).parent().parent().parent().find('.appFeature-actions ul li.feature__delete span').remove();
+
+      var plus = `<span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-trash-2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg></span>`;
+      $(current).parent().parent().parent().find('.appFeature-actions ul li.feature__delete').html(plus);
+    } else {
+      $(current).parent().parent().parent().find('.appFeature-actions ul li.feature__delete span').remove();
+
+      var plus = `<span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-plus"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>`;
+      $(current).parent().parent().parent().find('.appFeature-actions ul li.feature__delete').html(plus);
+    }
+  } else {
+    alert('press-delete');
+  }
+}
