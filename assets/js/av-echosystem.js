@@ -110,17 +110,18 @@ function bindinnerSidebarFeatures(data) {
         <label class="form-check-label" for="av__FeatureCheck${x}"></label>
         </div>`;
           featureActions = `<li class="feature__delete">
-        <span onclick="removeFeature(this, false)">
+        <span onclick="deleteFeature(this, false)">
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-trash-2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
         </span>
         </li>`;
         
       } else {
-        console.log(featureAvailability);
+        alert("plus")
+        console.log("ava",featureAvailability);
         featureAvailability = `<img class="iconAvailability" id="iconAvailability__${data[j].screenId}" src="${data[j].icon}" alt="" />`;
-        featureActions = `<li>
-        <span>
-        <svg id="plusFunction" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-plus"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+        featureActions = `<li class="feature__delete">
+        <span onclick="addFeature(this, true)">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-plus"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
         </span>
         </li>`;
       console.log(data[j].icon);
@@ -130,6 +131,7 @@ function bindinnerSidebarFeatures(data) {
     <div class="d-flex align-items-start appFeatureRow">
       <div class="featureAvailability">
       ${featureAvailability}
+      <input type="hidden" class="featureCheckBox" value="${data[j].isVisible}">
       <input type="hidden" class="featureScreenId" name="featureScreenId" value="${data[j].screenId}" />
       <input type="hidden" class="featureScreenName" name="featureScreenName" value="${data[j].screenTitle}" />
       <input type="hidden" class="featureScreenDescription" name="featureScreenDescription" value="${data[j].screenDescription}" />
@@ -155,19 +157,6 @@ function bindinnerSidebarFeatures(data) {
   }
   console.log(bindFeatureList);
   return bindFeatureList;
-}
-
-function checkboxFunction(data){
-
-function addSelectedFunction(data) {
-        console.log(featureAvailability);
-        featureAvailability = `<img class="iconAvailability" id="iconAvailability__${data[j].screenId}" src="${data[j].icon}" alt="" />`;
-        featureActions = `<li>
-        <span>
-        <svg id="plusFunction" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-plus"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-        </span>
-        </li>`;
-        console.log(data[j].icon);
 }
 
 function viewFeature(featureId) {
@@ -245,67 +234,60 @@ function postAppFeatures() {
             console.log("Result: " + status + " " + error + " " + xhr.status + " " + xhr.statusText);
         }
     }); 
-
-  //var settings = {
-  //  url: "https://bofinapp-uat-apim.azure-api.net/features/list?emailId=selvaraj@activevertex.co.in&requestType=1",
-  //  method: "POST",
-  //    data: dataObject, dataType: "json",
-  //    contentType: "application/json; charset=utf-8",
-  //  timeout: 0,
-  //  headers: {
-  //    "Ocp-Apim-Subscription-Key": "5dc6b7a3747f440791a6b4ff55e5348b",
-  //  },
-  //};
-
-  //$.ajax(settings).done(function (response) {
-  //  var data = response.data.referenceId;
-  //  localStorage.setItem('appReferenceId', data);
-  //  window.location = 'serviceproviders.html';
-  //});
-}
-
-
-// switch(data[j].icon.checked) {
-//   case x:
-//     console.log(featureAvailability);
-//     featureAvailability = `<img class="iconAvailability" src="${data[j].icon}" alt="" />`;
-//     featureActions = `<li>
-//     <span>
-//     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-plus"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-//     </span>
-//     </li>`;
-//     break;
-//   case data[j].isVisible:
-//     featureAvailability = `<div class="form-check checkbox checkbox-solid-primary" id="checkbox">
-//     <input class="form-check-input" id="av__FeatureCheck${x}" type="checkbox" checked="${data[j].isVisible}" data-bs-original-title="" title="" />
-//     <label class="form-check-label" for="av__FeatureCheck${x}"></label>
-//     </div>`;
-//     featureActions = `<li>
-//     <span>
-//     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-trash-2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
-//     </span>
-//     </li>`;
-//     break;
-//   default:
-//     console.log("Switch Statement Test")
-// }
-
-
-function removeFeature(current, value) { alert(value);
-  if(value) {
-    console.log(current);
-    if($(current).prop("checked")) {
-      $(current).parent().parent().parent().find('.appFeature-actions ul li.feature__delete span').remove();
-
-      var plus = `<span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-trash-2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg></span>`;
-      $(current).parent().parent().parent().find('.appFeature-actions ul li.feature__delete').html(plus);
-    } else {
-      $(current).parent().parent().parent().find('.appFeature-actions ul li.feature__delete span').remove();
-
-      var plus = `<span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-plus"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>`;
-      $(current).parent().parent().parent().find('.appFeature-actions ul li.feature__delete').html(plus);
-    }
-  } else {
-    alert('press-delete');
   }
-}
+
+  function removeFeature(current, value) { 
+    if(value) {
+      console.log(current);
+      if($(current).prop("checked")) {
+        console.log("Test check");
+      } else {
+        $(current).parent().parent().parent().find('.appFeature-actions ul li.feature__delete span').remove();
+        var plus = `<span onclick="addFeature(this, true)"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-plus"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>`;
+        $(current).parent().parent().parent().find('.appFeature-actions ul li.feature__delete').html(plus);
+        $(current).parent().parent().find('.checkbox').remove();
+
+        var icon = `<img class="featurIcons"  src="${current}" alt="" />`
+        $(current).parent().parent().parent().find('.checkbox').html(icon);
+      }
+    } else {
+        alert("wrong");
+        $(current).parent().parent().parent().find('.appFeature-actions ul li.feature__delete span').remove();
+        $(current).parent().parent().parent().parent().find('.checkbox').remove();
+
+        var trash = `<span onclick="deleteFeature(this, false)"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-trash-2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg></span>`;
+        $(current).parent().parent().parent().parent().find('.appFeature-actions ul li.feature__delete').html(trash);
+        
+      }
+    }
+  
+    function deleteFeature(current, value) { 
+      if(value == false) {
+         $(current).parent().parent().parent().parent().find('.checkbox').remove();
+
+         
+        var plus = `<span onclick="addFeature(this, true)"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-plus"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>`;
+        $(current).parent().parent().parent().parent().find('.appFeature-actions ul li.feature__delete').html(plus);
+        $(current).parent().parent().parent().parent().find('.appFeature-actions ul li.feature__delete span').remove();
+        $(current).parent().parent().parent().parent().find('.featureAvailability').css("border","1px solid green");
+        var imageSrc = $(current).parent().parent().parent().parent().find('.featurIcons').val();
+        var icon = `<img class="Icons"  src="${imageSrc}"  alt="" />`;
+        $(current).parent().parent().parent().parent().find('.featureAvailability').html(icon);
+
+      }
+    }
+    
+      function addFeature(current,value) { 
+      if(value == true) {
+        var checkBox = `
+        <input class="form-check-input" onchange="removeFeature(this, true)" id="av__FeatureCheck1" type="checkbox" checked="true" data-bs-original-title="" title="">
+        <label class="form-check-label" for="av__FeatureCheck1"></label>
+        `;
+        $(current).parent().parent().parent().parent().find('.checkbox').html(checkBox);
+
+        var trash = `<span onclick="deleteFeature(this, false)"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-trash-2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg></span>`;
+        $(current).parent().parent().parent().parent().find('.appFeature-actions ul li.feature__delete').html(trash);
+        $(current).parent().parent().parent().parent().find('.appFeature-actions ul li.feature__delete span').remove();
+          
+        }
+      }
