@@ -105,7 +105,7 @@ function bindinnerSidebarFeatures(data) {
     console.log("data:" + data[j].icon);
       if (data[j].isVisible) {
         // var checkbox = document.querySelector(`#av__FeatureCheck${x}`)
-        featureAvailability = `<div class="form-check checkbox checkbox-solid-primary" id="checkbox">
+        featureAvailability = `<div class="form-check checkbox checkbox-solid-primary" id="checkbox${x}">
         <input class="form-check-input" onchange="removeFeature(this, true)" id="av__FeatureCheck${x}" type="checkbox" checked="${data[j].isVisible}" data-bs-original-title="" title="" />
         <label class="form-check-label" for="av__FeatureCheck${x}"></label>
         </div>`;
@@ -264,16 +264,14 @@ function postAppFeatures() {
     function deleteFeature(current, value) { 
       if(value == false) {
          $(current).parent().parent().parent().parent().find('.checkbox').remove();
-
+        var imageSrc = $(current).parent().parent().parent().parent().find('.featurIcons').val();
+        console.log('imagesrc', imageSrc);
+        var icon = `<img class="Icons"  src="${imageSrc}"  alt="" />`;
+        $(current).parent().parent().parent().parent().find('.featureAvailability').html(icon);
          
         var plus = `<span onclick="addFeature(this, true)"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-plus"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>`;
         $(current).parent().parent().parent().parent().find('.appFeature-actions ul li.feature__delete').html(plus);
         $(current).parent().parent().parent().parent().find('.appFeature-actions ul li.feature__delete span').remove();
-        $(current).parent().parent().parent().parent().find('.featureAvailability').css("border","1px solid green");
-        var imageSrc = $(current).parent().parent().parent().parent().find('.featurIcons').val();
-        var icon = `<img class="Icons"  src="${imageSrc}"  alt="" />`;
-        $(current).parent().parent().parent().parent().find('.featureAvailability').html(icon);
-
       }
     }
     
