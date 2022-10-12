@@ -106,11 +106,11 @@ function bindinnerSidebarFeatures(data) {
       if (data[j].isVisible) {
         // var checkbox = document.querySelector(`#av__FeatureCheck${x}`)
         featureAvailability = `<div class="form-check checkbox checkbox-solid-primary" id="checkbox${x}">
-        <input class="form-check-input" onchange="removeFeature(this, true)" id="av__FeatureCheck${x}" type="checkbox" checked="${data[j].isVisible}" data-bs-original-title="" title="" />
+        <input class="form-check-input" onchange="removeFeature(this, true, ${data[j].screenId})" id="av__FeatureCheck${x}" type="checkbox" checked="${data[j].isVisible}" data-bs-original-title="" title="" />
         <label class="form-check-label" for="av__FeatureCheck${x}"></label>
         </div>`;
           featureActions = `<li class="feature__delete">
-        <span onclick="deleteFeature(this, false)">
+        <span onclick="deleteFeature(this, true, ${data[j].screenId})">
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-trash-2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
         </span>
         </li>`;
@@ -120,22 +120,22 @@ function bindinnerSidebarFeatures(data) {
         console.log("ava",featureAvailability);
         featureAvailability = `<img class="iconAvailability" id="iconAvailability__${data[j].screenId}" src="${data[j].icon}" alt="" />`;
         featureActions = `<li class="feature__delete">
-        <span onclick="addFeature(this, true)">
+        <span onclick="addFeature(this, true, ${data[j].screenId})">
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-plus"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
         </span>
         </li>`;
       console.log(data[j].icon);
       }
-
+      console.log(data[j].screenId)
     bindFeatureList += `
     <div class="d-flex align-items-start appFeatureRow">
-      <div class="featureAvailability">
+      <div class="featureAvailability" id="featureAvailability__${data[j].screenId}">
       ${featureAvailability}
       <input type="hidden" class="featureCheckBox" value="${data[j].isVisible}">
       <input type="hidden" class="featureScreenId" name="featureScreenId" value="${data[j].screenId}" />
       <input type="hidden" class="featureScreenName" name="featureScreenName" value="${data[j].screenTitle}" />
       <input type="hidden" class="featureScreenDescription" name="featureScreenDescription" value="${data[j].screenDescription}" />
-      <input type="hidden" class="featurIcons" name="featurIcons" value="${data[j].icon}" />
+      <input type="hidden" class="featurIcons" id="featurIcons_${data[j].screenId}" name="featurIcons" value="${data[j].icon}" />
       </div>
       <div class="appFeature-info">
         <span>${data[j].screenTitle}</span>
@@ -236,54 +236,78 @@ function postAppFeatures() {
     }); 
   }
 
-  function removeFeature(current, value) { 
+  function removeFeature(current, value, id) { 
     if(value) {
       console.log(current);
       if($(current).prop("checked")) {
         console.log("Test check");
       } else {
         $(current).parent().parent().parent().find('.appFeature-actions ul li.feature__delete span').remove();
-        var plus = `<span onclick="addFeature(this, true)"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-plus"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>`;
+        var plus = `<span onclick="addFeature(this, ${value}, ${id})"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-plus"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>`;
         $(current).parent().parent().parent().find('.appFeature-actions ul li.feature__delete').html(plus);
-        $(current).parent().parent().find('.checkbox').remove();
 
-        var icon = `<img class="featurIcons"  src="${current}" alt="" />`
-        $(current).parent().parent().parent().find('.checkbox').html(icon);
-      }
-    } else {
-        alert("wrong");
-        $(current).parent().parent().parent().find('.appFeature-actions ul li.feature__delete span').remove();
-        $(current).parent().parent().parent().parent().find('.checkbox').remove();
-
-        var trash = `<span onclick="deleteFeature(this, false)"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-trash-2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg></span>`;
-        $(current).parent().parent().parent().parent().find('.appFeature-actions ul li.feature__delete').html(trash);
+        var imageSrc = $("#featurIcons_"+id).val();
         
+        var screenId = id;
+
+        // var icon = `<img src="${imageSrc}" id="" alt="" />`;
+
+        $(current).parent().parent().find('.checkbox').remove();
+        icon = `<img class="iconAvailability" id="iconAvailability__${screenId}" src="${imageSrc}" alt="" />`;
+        
+        $("#featureAvailability__"+screenId).append(icon)
+        
+        //$(current).parent().parent().append.find('.featureAvailability').html(icon);
+        //$(current).parent().parent().find('.featureAvailability').html(icon);
+       
       }
-    }
+    } 
+  }
   
-    function deleteFeature(current, value) { 
-      if(value == false) {
-         $(current).parent().parent().parent().parent().find('.checkbox').remove();
-        var imageSrc = $(current).parent().parent().parent().parent().find('.featurIcons').val();
-        console.log('imagesrc', imageSrc);
-        var icon = `<img class="Icons"  src="${imageSrc}"  alt="" />`;
-        $(current).parent().parent().parent().parent().find('.featureAvailability').html(icon);
+    function deleteFeature(current, value, id) { 
+      if(value == true) {
+        
+        var screenId = id;
+
+        console.log(screenId);
+
+        var imageSrc =  $("#featurIcons_"+id).val();
+        
+        // $(current).parent().parent().find('.checkbox').remove();
+        icon = `<img class="iconAvailability" id="iconAvailability__${screenId}" src="${imageSrc}" alt="" />`;
+        
+        $("#featureAvailability__"+screenId).append(icon);
+
+        $(current).parent().parent().parent().parent().find('.checkbox').remove();
+        
          
-        var plus = `<span onclick="addFeature(this, true)"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-plus"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>`;
+        var plus = `<span onclick="addFeature(this, ${value}, ${id})"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-plus"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>`;
         $(current).parent().parent().parent().parent().find('.appFeature-actions ul li.feature__delete').html(plus);
         $(current).parent().parent().parent().parent().find('.appFeature-actions ul li.feature__delete span').remove();
+
+       
+
       }
     }
     
-      function addFeature(current,value) { 
+      function addFeature(current, value, id) { 
       if(value == true) {
-        var checkBox = `
-        <input class="form-check-input" onchange="removeFeature(this, true)" id="av__FeatureCheck1" type="checkbox" checked="true" data-bs-original-title="" title="">
-        <label class="form-check-label" for="av__FeatureCheck1"></label>
-        `;
-        $(current).parent().parent().parent().parent().find('.checkbox').html(checkBox);
 
-        var trash = `<span onclick="deleteFeature(this, false)"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-trash-2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg></span>`;
+        var screenId = id;
+
+        console.log(screenId);
+
+        $(current).parent().parent().parent().parent().find('.Icons').remove();
+        var checkBox = `<div class="form-check checkbox checkbox-solid-primary" id="checkbox1">
+        <input class="form-check-input" onchange="removeFeature(this, ${value}, ${id})" id="av__FeatureCheck1" type="checkbox" checked="true" data-bs-original-title="" title="">
+        <label class="form-check-label" for="av__FeatureCheck1"></label>
+        </div>`;
+        $(current).parent().parent().parent().parent().find('.featureAvailability').append(checkBox);
+        $(current).parent().parent().parent().parent().find('.iconAvailability').remove();
+
+        
+
+        var trash = `<span onclick="deleteFeature(this, ${value}, ${id})"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-trash-2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg></span>`;
         $(current).parent().parent().parent().parent().find('.appFeature-actions ul li.feature__delete').html(trash);
         $(current).parent().parent().parent().parent().find('.appFeature-actions ul li.feature__delete span').remove();
           
