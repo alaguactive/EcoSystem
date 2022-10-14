@@ -41,8 +41,8 @@ $(function () {
       }" aria-expanded="false" aria-controls="collapse__${result[i].id}">
         <div class="mb-0">
           <div class="d-flex av__appFeatureHead">
-            <div class="form-check form-check-inline checkbox checkbox-primary">
-                <input class="form-check-input" id="checkbox__${result[i].id}" onchange="chooseBase(${result[i].id})" type="checkbox" data-bs-original-title="" title="">
+            <div class="form-check form-check-inline checkbox checkbox-primary" id="checkBox__${result[i].id}">
+                <input class="form-check-input" class="checkBox" id="checkbox__${result[i].id}" onchange="chooseBase(${result[i].id})" type="checkbox" data-bs-original-title="" title="">
                 <label class="form-check-label" for="checkbox__${result[i].id}">${result[i].title}</label>
             </div>
           </div>
@@ -58,6 +58,8 @@ $(function () {
     // ${bindinnerSidebarFeatures(result[i].data)}
     var checkbox = document.querySelector("#checkbox__"+result);
     console.log("#checkbox__"+result);
+    console.log($("#checkbox__" + result).length);
+    // var checkBoxClass =document.querySelector(".checkBox")
     if(checkbox.checked == true){
         console.log(result);
         console.log("#feature__" + result);
@@ -69,11 +71,8 @@ $(function () {
         $("#chooseText").addClass("d-none");
     }
     else{
-       // $("#av__appMainFeaturesList > div").addClass("d-none");
-       $("#modulefeature__" + result ).addClass("d-none");
-    //    document.querySelector("#chooseText").style.display == "none"
-        $("#chooseText").removeClass("d-none");
-      
+      $("#chooseText").removeClass("d-none");
+      $("#modulefeature__" + result ).addClass("d-none");
     }
   }
   
