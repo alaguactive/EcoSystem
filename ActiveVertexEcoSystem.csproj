@@ -1152,6 +1152,7 @@
     <Content Include="assets\js\animation\wow\wow-init.js" />
     <Content Include="assets\js\animation\wow\wow.min.js" />
     <Content Include="assets\js\av-echosystem.js" />
+    <Content Include="assets\js\av_appcategory.js" />
     <Content Include="assets\js\bookmark\custom.js" />
     <Content Include="assets\js\bookmark\jquery.validate.min.js" />
     <Content Include="assets\js\bootstrap\bootstrap.bundle.min.js" />
@@ -1841,6 +1842,7 @@
     <Content Include="assets\js\vertical-menu.js" />
     <Content Include="assets\pug\pages\theme\dist\chart-widget.html" />
     <Content Include="assets\video\auth-bg.mp4" />
+    <Content Include="forms\appcategory.html" />
     <Content Include="forms\appfeature.html" />
     <Content Include="forms\home.html" />
     <Content Include="forms\index.html" />

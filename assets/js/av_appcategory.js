@@ -23,9 +23,10 @@ $(function () {
     };
   
     $.ajax(settings).done(function (response) {
-      result = response.modules;
-      bindSidebarFeatures(result);
-      bindMainFeatures(result);
+        result = response.modules;
+        var category = response.category;
+        bindSidebarFeatures(category);
+        bindMainFeatures(category);
       console.log("test", result);
     });
   }

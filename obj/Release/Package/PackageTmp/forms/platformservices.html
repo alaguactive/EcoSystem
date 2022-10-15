@@ -123,7 +123,7 @@
                   <li class="sidebar-list">
                     <a style="cursor: pointer;" class="sidebar-link sidebar-title"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-home"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg><span>Active Studio</span><div class="according-menu"><i class="fa fa-angle-right"></i></div></a>
                     <ul class="sidebar-submenu" style="display: none;">
-                      <li><a href="appfeature.html">App Categories</a></li>
+                      <li><a href="appcategory.html">App Categories</a></li>
                       <li><a href="appfeature.html">App Features</a></li>
                       <li><a href="appfeature.html">App Customization</a></li>
                     </ul>
@@ -166,164 +166,488 @@
               <div class="col-xl-12 col-sm-6">
                 <div class="row">
                   <div class="col-sm-12">
-                    <div class="card">
-                      <div class="card-header">
-                        <h5>Azure Platform Services</h5>
+                      <div class="card">
+                          <div class="card-header">
+                              <h5>Azure Platform Services</h5>
+                          </div>
+                          <!-- Accordion -->
+
+                          <div class="card-body">
+                              <div class="default-according style-1 odd-even-style" id="accordion1">
+                                  <div class="card">
+                                      <div class="card-header bg-primary" id="headingOne">
+                                          <h5 class="mb-0">
+                                              <button class="btn btn-link text-white collapsed" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne" data-bs-original-title="" title="">Micro Services</button>
+                                          </h5>
+                                      </div>
+                                      <div class="collapse" id="collapseOne" aria-labelledby="headingOne" data-bs-parent="#accordion1">
+                                          <div class="card-body">
+                                              <div class="mb-3">
+                                                  <select class="form-select digits" id="exampleFormControlSelect1">
+                                                      <option value="gcp-appservice">GCP - App Engine</option>
+                                                      <option value="aws-appservice">AWS - AWS Elastic Beanstalk</option>
+                                                      <option value="azure-appservice" selected>Azure - App Service</option>
+                                                  </select>
+                                              </div>
+                                              <li style="list-style-type: none;">
+                                                  <div class="row">
+                                                      <div class="col mb-3">
+                                                          <label class="col-form-label">App Name</label>
+                                                          <input class="form-control" value="xxxxx" type="text" placeholder="Enter App Name">
+                                                      </div>
+                                                      <div class="col mb-3">
+                                                          <label class="col-form-label">Private key</label>
+                                                          <input class="form-control" value="xxxxx" type="text" placeholder="Enter private key">
+                                                      </div>
+                                                  </div>
+                                              </li>
+                                          </div>
+                                      </div>
+                                  </div>
+                                  <div class="card">
+                                      <div class="card-header bg-primary" id="headingTwo">
+                                          <h5 class="mb-0">
+                                              <button class="btn btn-link collapsed text-white" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo" data-bs-original-title="" title="">API Gateway</button>
+                                          </h5>
+                                      </div>
+                                      <div class="collapse" id="collapseTwo" aria-labelledby="headingTwo" data-bs-parent="#accordion1">
+                                          <div class="card-body">
+                                              <div class="mb-3">
+                                                  <select class="form-select digits" id="exampleFormControlSelect2">
+                                                      <option value="gocardless">GCP API Gateway</option>
+                                                      <option value="aws-apigateway">Amazon API Gateway</option>
+                                                      <option value="azure-apim" selected>Azure API Management</option>
+                                                  </select>
+                                              </div>
+                                              <div class="mb-3">
+                                                  <label class="col-form-label">API Gateway Key</label>
+                                                  <input class="form-control" type="text" placeholder="Enter key" value="xxxxx">
+                                              </div>
+                                              <!--<div class="mb-3">
+                    <label class="col-form-label">Password</label>
+                    <input class="form-control" type="text" placeholder="Enter password" value="xxxxx">
+                </div>-->
+                                          </div>
+                                      </div>
+                                  </div>
+
+
+                                  <div class="card">
+                                      <div class="card-header bg-primary" id="heading10">
+                                          <h5 class="mb-0">
+                                              <button class="btn btn-link collapsed text-white" data-bs-toggle="collapse" data-bs-target="#collapse10" aria-expanded="false" aria-controls="collapse10" data-bs-original-title="" title="">Serverless Compute</button>
+                                          </h5>
+                                      </div>
+                                      <div class="collapse" id="collapse10" aria-labelledby="heading10" data-bs-parent="#accordion1">
+                                          <div class="card-body">
+                                              <div class="mb-3">
+                                                  <select class="form-select digits" id="exampleFormControlSelect10">
+                                                      <option value="gcp-cloudfunctions">GCP - Cloud Function</option>
+                                                      <option value="aws-lambda">AWS - Lambda</option>
+                                                      <option value="azure-functions" selected>Azure - Functions</option>
+                                                  </select>
+                                              </div>
+                                              <div class="mb-3">
+                                                  <label class="col-form-label">Key</label>
+                                                  <input class="form-control" type="text" placeholder="Enter key" value="xxxxx">
+                                              </div>
+                                              <!--<div class="mb-3">
+                    <label class="col-form-label">Password</label>
+                    <input class="form-control" type="text" placeholder="Enter password" value="xxxxx">
+                </div>-->
+                                          </div>
+                                      </div>
+                                  </div>
+
+                                  <div class="card">
+                                      <div class="card-header bg-primary" id="heading12">
+                                          <h5 class="mb-0">
+                                              <button class="btn btn-link collapsed text-white" data-bs-toggle="collapse" data-bs-target="#collapse12" aria-expanded="false" aria-controls="collapse12" data-bs-original-title="" title="">Cloud Storage</button>
+                                          </h5>
+                                      </div>
+                                      <div class="collapse" id="collapse12" aria-labelledby="heading12" data-bs-parent="#accordion1">
+                                          <div class="card-body">
+                                              <div class="mb-3">
+                                                  <select class="form-select digits" id="exampleFormControlSelect12">
+                                                      <option value="accomplish">GCP - Cloud Storage</option>
+                                                      <option value="aws-storage">AWS - Simple Storage Service</option>
+                                                      <option value="azure-storage" selected>Azure - Storage Account</option>
+                                                  </select>
+                                              </div>
+                                              <div class="mb-3">
+                                                  <label class="col-form-label">Username</label>
+                                                  <input class="form-control" type="text" placeholder="Enter username" value="xxxxx">
+                                              </div>
+                                              <div class="mb-3">
+                                                  <label class="col-form-label">Password</label>
+                                                  <input class="form-control" type="text" placeholder="Enter password" value="xxxxx">
+                                              </div>
+                                          </div>
+                                      </div>
+                                  </div>
+
+                                  <div class="card">
+                                      <div class="card-header bg-primary" id="headingThree">
+                                          <h5 class="mb-0">
+                                              <button class="btn btn-link collapsed text-white" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree" data-bs-original-title="" title="">No SQL</button>
+                                          </h5>
+                                      </div>
+                                      <div class="collapse" id="collapseThree" aria-labelledby="headingThree" data-bs-parent="#accordion1">
+                                          <div class="card-body">
+                                              <div class="mb-3">
+                                                  <select class="form-select digits" id="exampleFormControlSelect3">
+                                                      <option value="gcp-datastore">GCP - Datastore</option>
+                                                      <option value="sendgrid">AWS - DynamoDB</option>
+                                                      <option value="sendgrid" selected>Azure - Cosmos DB</option>
+                                                  </select>
+                                              </div>
+                                              <div class="mb-3">
+                                                  <label class="col-form-label">Key</label>
+                                                  <input class="form-control" value="xxxxx" type="text" placeholder="Enter Key">
+                                              </div>
+                                              <div class="mb-3">
+                                                  <label class="col-form-label">Database Name</label>
+                                                  <input class="form-control" value="xxxxx" type="email" placeholder="Enter Databasename">
+                                              </div>
+                                              <!--<div class="mb-3">
+                                                  <label class="col-form-label">Sender Name</label>
+                                                  <input class="form-control" value="xxxxx" type="text" placeholder="Enter sender name">
+                                              </div>-->
+                                          </div>
+                                      </div>
+                                  </div>
+
+                                  <div class="card">
+                                      <div class="card-header bg-primary" id="headingFour">
+                                          <h5 class="mb-0">
+                                              <button class="btn btn-link collapsed text-white" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour" data-bs-original-title="" title="">Database - RDBMS</button>
+                                          </h5>
+                                      </div>
+                                      <div class="collapse" id="collapseFour" aria-labelledby="headingFour" data-bs-parent="#accordion1">
+                                          <div class="card-body">
+                                              <div class="mb-3">
+                                                  <select class="form-select digits" id="exampleFormControlSelect4">
+                                                      <option value="gcp-cloudsql" selected>GCP - Cloud SQL</option>
+                                                      <option value="aws-auora" selected>AWS - Aurora</option>
+                                                      <option value="azure-sql" selected>Aure - SQL Database</option>
+                                                  </select>
+                                              </div>
+                                              <div class="mb-3">
+                                                  <label class="col-form-label">ServerName</label>
+                                                  <input class="form-control" value="xxxxx" type="text" placeholder="Enter ServerName">
+                                              </div>
+                                              <div class="mb-3">
+                                                  <label class="col-form-label">UserName</label>
+                                                  <input class="form-control" value="xxxxx" type="text" placeholder="Enter UserName">
+                                              </div>
+                                              <div class="mb-3">
+                                                  <label class="col-form-label">Password</label>
+                                                  <input class="form-control" value="xxxxx" type="text" placeholder="Enter Password">
+                                              </div>
+                                          </div>
+                                      </div>
+                                  </div>
+
+                                  <div class="card">
+                                      <div class="card-header bg-primary" id="headingFive">
+                                          <h5 class="mb-0">
+                                              <button class="btn btn-link collapsed text-white" data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive" data-bs-original-title="" title="">Secret Manager</button>
+                                          </h5>
+                                      </div>
+                                      <div class="collapse" id="collapseFive" aria-labelledby="headingFive" data-bs-parent="#accordion1">
+                                          <div class="card-body">
+                                              <div class="mb-3">
+                                                  <select class="form-select digits" id="exampleFormControlSelect5">
+                                                      <option value="gcp-secretesmanager" selected>GCP - Secret Manager</option>
+                                                      <option value="aws-secretesmanager">AWS - Secrets Manager</option>
+                                                      <option value="azure-keyvault">Azure - Key Vault</option>
+                                                  </select>
+                                              </div>
+                                              <div class="mb-3">
+                                                  <label class="col-form-label">Key</label>
+                                                  <input class="form-control" value="xxxxx" type="text" placeholder="Enter Key">
+                                              </div>
+
+                                          </div>
+                                      </div>
+                                  </div>
+
+                                  <div class="card">
+                                      <div class="card-header bg-primary" id="headingSix">
+                                          <h5 class="mb-0">
+                                              <button class="btn btn-link collapsed text-white" data-bs-toggle="collapse" data-bs-target="#collapseSix" aria-expanded="false" aria-controls="collapseSix" data-bs-original-title="" title="">Push Notification</button>
+                                          </h5>
+                                      </div>
+                                      <div class="collapse" id="collapseSix" aria-labelledby="headingSix" data-bs-parent="#accordion1">
+                                          <div class="card-body">
+                                              <div class="mb-3">
+                                                  <select class="form-select digits" id="exampleFormControlSelect6">
+                                                      <option value="gcp-firebase">GCP - Firebase Cloud Messaging</option>
+                                                      <option value="aws-sns">AWS - Simple Notification Service</option>
+                                                      <option value="azure-notificationhub" selected>Azure - Notification Hubs</option>
+                                                  </select>
+                                              </div>
+                                              <div class="mb-3">
+                                                  <label class="col-form-label">Key</label>
+                                                  <input class="form-control" value="xxxxx" type="text" placeholder="Enter Key">
+                                              </div>
+                                          </div>
+                                      </div>
+                                  </div>
+
+                                  <div class="card">
+                                      <div class="card-header bg-primary" id="headingSeven">
+                                          <h5 class="mb-0">
+                                              <button class="btn btn-link collapsed text-white" data-bs-toggle="collapse" data-bs-target="#collapseSeven" aria-expanded="false" aria-controls="collapseSeven" data-bs-original-title="" title="">Messaging</button>
+                                          </h5>
+                                      </div>
+                                      <div class="collapse" id="collapseSeven" aria-labelledby="headingSeven" data-bs-parent="#accordion1">
+                                          <div class="card-body">
+                                              <div class="mb-3">
+                                                  <select class="form-select digits" id="exampleFormControlSelect7">
+                                                      <option value="gcp-pub">GCP - Pub/Sub</option>
+                                                      <option value="aws-sns">AWS - Simple Notification Service</option>
+                                                      <option value="azure-servicebus" selected>Azure - ServiceBus</option>
+                                                  </select>
+                                              </div>
+                                              <div class="mb-3">
+                                                  <label class="col-form-label">Key</label>
+                                                  <input class="form-control" value="xxxxx" type="text" placeholder="Enter Key">
+                                              </div>
+                                          </div>
+                                      </div>
+                                  </div>
+
+                                  <div class="card">
+                                      <div class="card-header bg-primary" id="heading8">
+                                          <h5 class="mb-0">
+                                              <button class="btn btn-link collapsed text-white" data-bs-toggle="collapse" data-bs-target="#collapse8" aria-expanded="false" aria-controls="collapse8" data-bs-original-title="" title="">In-memory data store</button>
+                                          </h5>
+                                      </div>
+                                      <div class="collapse" id="collapse8" aria-labelledby="heading8" data-bs-parent="#accordion1">
+                                          <div class="card-body">
+                                              <div class="mb-3">
+                                                  <select class="form-select digits" id="exampleFormControlSelect8">
+                                                      
+                                                      <option value="gcp-memorystore">GCP - Memorystore</option>
+                                                      <option value="aws-elasticache">AWS - ElastiCache</option>
+                                                      <option value="azure-cache" selected>Azure - Cache</option>
+                                                  </select>
+                                              </div>
+                                              <div class="mb-3">
+                                                  <label class="col-form-label">Key</label>
+                                                  <input class="form-control" value="xxxxx" type="text" placeholder="Enter Key">
+                                              </div>
+                                          </div>
+                                      </div>
+                                  </div>
+
+
+                                  <div class="card">
+                                      <div class="card-header bg-primary" id="heading9">
+                                          <h5 class="mb-0">
+                                              <button class="btn btn-link collapsed text-white" data-bs-toggle="collapse" data-bs-target="#collapse9" aria-expanded="false" aria-controls="collaps9" data-bs-original-title="" title="">Monitoring</button>
+                                          </h5>
+                                      </div>
+                                      <div class="collapse" id="collapse9" aria-labelledby="heading9" data-bs-parent="#accordion1">
+                                          <div class="card-body">
+                                              <div class="mb-3">
+                                                  <select class="form-select digits" id="exampleFormControlSelect9">
+
+                                                      <option value="gcp-cloudmonitoring">GCP - Cloud Monitoring</option>
+                                                      <option value="aws-cloudwatch">AWS - CloudWatch</option>
+                                                      <option value="azure-monitor" selected>Azure - Monitor</option>
+                                                  </select>
+                                              </div>
+                                              <div class="mb-3">
+                                                  <label class="col-form-label">Key</label>
+                                                  <input class="form-control" value="xxxxx" type="text" placeholder="Enter Key">
+                                              </div>
+                                          </div>
+                                      </div>
+                                  </div>
+
+
+
+                                  <div class="card">
+                                      <div class="card-header bg-primary" id="heading11">
+                                          <h5 class="mb-0">
+                                              <button class="btn btn-link collapsed text-white" data-bs-toggle="collapse" data-bs-target="#collapse11" aria-expanded="false" aria-controls="collaps11" data-bs-original-title="" title="">Performance / Tracing</button>
+                                          </h5>
+                                      </div>
+                                      <div class="collapse" id="collapse11" aria-labelledby="heading11" data-bs-parent="#accordion1">
+                                          <div class="card-body">
+                                              <div class="mb-3">
+                                                  <select class="form-select digits" id="exampleFormControlSelect11">
+
+                                                      <option value="gcp-cloudtrace">GCP - Cloud Trace</option>
+                                                      <option value="aws-xray">AWS - XRay</option>
+                                                      <option value="azure-appinsights" selected>Azure - Monitor Application Insights</option>
+                                                  </select>
+                                              </div>
+                                              <div class="mb-3">
+                                                  <label class="col-form-label">Key</label>
+                                                  <input class="form-control" value="xxxxx" type="text" placeholder="Enter Key">
+                                              </div>
+                                          </div>
+                                      </div>
+                                  </div>
+                              </div>
+                          </div>
+
+
+
+                          <!--<div class="card-body">
+      <div class="default-according style-1 odd-even-style" id="accordion1">
+        <div class="card">
+          <div class="card-header bg-primary" id="headingEight">
+            <h5 class="mb-0">
+              <button class="btn btn-link collapsed text-white" data-bs-toggle="collapse" data-bs-target="#collapseEight" aria-expanded="false" aria-controls="collapseEight" data-bs-original-title="" title="">Micro Services</button>
+            </h5>
+          </div>
+          <div class="collapse" id="collapseEight" aria-labelledby="headingEight" data-bs-parent="#accordion1">
+            <div class="card-body">-->
+                          <!-- <div class="mb-3">
+      <label class="col-form-label">Api App</label>
+      <input class="form-control" type="text" placeholder="Enter api app" value="xxxxx">
+    </div> -->
+                          <!--<div class="mb-3">
+                <label class="col-form-label">Api URL</label>
+                <input class="form-control" type="text" placeholder="Enter api url" value="xxxxx">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header bg-primary" id="headingNine">
+            <h5 class="mb-0">
+              <button class="btn btn-link collapsed text-white" data-bs-toggle="collapse" data-bs-target="#collapseNine" aria-expanded="false" aria-controls="collapseNine" data-bs-original-title="" title="">Api Management Service</button>
+            </h5>
+          </div>
+          <div class="collapse" id="collapseNine" aria-labelledby="headingNine" data-bs-parent="#accordion1">
+            <div class="card-body">
+              <div class="mb-3">
+                <label class="col-form-label">URL</label>
+                <input class="form-control" type="text" placeholder="Enter url" value="xxxxx">
+              </div>
+              <div class="mb-3">
+                <label class="col-form-label">Subscription key</label>
+                <input class="form-control" type="text" placeholder="Enter subscription key" value="xxxxx">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header bg-primary" id="headingTen">
+            <h5 class="mb-0">
+              <button class="btn btn-link collapsed text-white" data-bs-toggle="collapse" data-bs-target="#collapseTen" aria-expanded="false" aria-controls="collapseTen" data-bs-original-title="" title="">Storage Account</button>
+            </h5>
+          </div>
+          <div class="collapse" id="collapseTen" aria-labelledby="headingTen" data-bs-parent="#accordion1">
+            <div class="card-body">
+              <div class="mb-3">
+                <label class="col-form-label">Account Name</label>
+                <input class="form-control" type="text" placeholder="Enter account name" value="xxxxx">
+              </div>
+              <div class="mb-3">
+                <label class="col-form-label">Account Key</label>
+                <input class="form-control" type="text" placeholder="Enter account key" value="xxxxx">
+              </div>
+              <div class="mb-3">
+                <label class="col-form-label">Base URL</label>
+                <input class="form-control" type="text" placeholder="Enter base url" value="xxxxx">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header bg-primary" id="headingEleven">
+            <h5 class="mb-0">
+              <button class="btn btn-link collapsed text-white" data-bs-toggle="collapse" data-bs-target="#collapseEleven" aria-expanded="false" aria-controls="collapseEleven" data-bs-original-title="" title="">COSMOS DB</button>
+            </h5>
+          </div>
+          <div class="collapse" id="collapseEleven" aria-labelledby="headingEleven" data-bs-parent="#accordion1">
+            <div class="card-body">
+              <div class="mb-3">
+                <label class="col-form-label">Database Name</label>
+                <input class="form-control" type="text" placeholder="Enter database name" value="xxxxx">
+              </div>
+              <div class="mb-3">
+                <label class="col-form-label">Base Url</label>
+                <input class="form-control" type="text" placeholder="Enter base url" value="xxxxx">
+              </div>
+              <div class="mb-3">
+                <label class="col-form-label">Access Key</label>
+                <input class="form-control" type="text" placeholder="Enter access key" value="xxxxx">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header bg-primary" id="headingTwelve">
+            <h5 class="mb-0">
+              <button class="btn btn-link collapsed text-white" data-bs-toggle="collapse" data-bs-target="#collapseTwelve" aria-expanded="false" aria-controls="collapseTwelve" data-bs-original-title="" title="">SQL Server</button>
+            </h5>
+          </div>
+          <div class="collapse" id="collapseTwelve" aria-labelledby="headingTwelve" data-bs-parent="#accordion1">
+            <div class="card-body">
+              <div class="mb-3">
+                <label class="col-form-label">Base Url</label>
+                <input class="form-control" type="text" placeholder="Enter base url" value="xxxxx">
+              </div>
+              <div class="mb-3">
+                <label class="col-form-label">Username</label>
+                <input class="form-control" type="text" placeholder="Enter username" value="xxxxx">
+              </div>
+              <div class="mb-3">
+                <label class="col-form-label">Password</label>
+                <input class="form-control" type="text" placeholder="Enter password" value="xxxxx">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header bg-primary" id="headingThirtheen">
+            <h5 class="mb-0">
+              <button class="btn btn-link collapsed text-white" data-bs-toggle="collapse" data-bs-target="#collapseThirtheen" aria-expanded="false" aria-controls="collapseThirtheen" data-bs-original-title="" title="">Key Vault</button>
+            </h5>
+          </div>
+          <div class="collapse" id="collapseThirtheen" aria-labelledby="headingThirtheen" data-bs-parent="#accordion1">
+            <div class="card-body">
+              <div class="mb-3">
+                <label class="col-form-label">URL</label>
+                <input class="form-control" type="text" placeholder="Enter url" value="xxxxx">
+              </div>
+              <div class="mb-3">
+                <label class="col-form-label">Client Id</label>
+                <input class="form-control" type="text" placeholder="Enter client id" value="xxxxx">
+              </div>
+              <div class="mb-3">
+                <label class="col-form-label">Client Secret</label>
+                <input class="form-control" type="text" placeholder="Enter client secret" value="xxxxx">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>-->
+                          <!-- Accordion
+    <div class="card-body">
+      <form class="theme-form mega-form">
+
+
+      </form>
+    </div> -->
+                          <div class="card-footer text-end">
+                              <button class="btn btn-primary" id="av__buildApplication">Build Application</button>
+                              <button class="btn btn-secondary" href="serviceproviders.html">Back</button>
+                          </div>
                       </div>
-                      <!-- Accordion -->
-
-                      <div class="card-body">
-                        <div class="default-according style-1 odd-even-style" id="accordion1">
-                          <div class="card">
-                            <div class="card-header bg-primary" id="headingEight">
-                              <h5 class="mb-0">
-                                <button class="btn btn-link collapsed text-white" data-bs-toggle="collapse" data-bs-target="#collapseEight" aria-expanded="false" aria-controls="collapseEight" data-bs-original-title="" title="">Api App</button>
-                              </h5>
-                            </div>
-                            <div class="collapse" id="collapseEight" aria-labelledby="headingEight" data-bs-parent="#accordion1">
-                              <div class="card-body">
-                                <!-- <div class="mb-3">
-                                  <label class="col-form-label">Api App</label>
-                                  <input class="form-control" type="text" placeholder="Enter api app" value="xxxxx">
-                                </div> -->
-                                <div class="mb-3">
-                                  <label class="col-form-label">Api URL</label>
-                                  <input class="form-control" type="text" placeholder="Enter api url" value="xxxxx">
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-
-                          <div class="card">
-                            <div class="card-header bg-primary" id="headingNine">
-                              <h5 class="mb-0">
-                                <button class="btn btn-link collapsed text-white" data-bs-toggle="collapse" data-bs-target="#collapseNine" aria-expanded="false" aria-controls="collapseNine" data-bs-original-title="" title="">Api Management Service</button>
-                              </h5>
-                            </div>
-                            <div class="collapse" id="collapseNine" aria-labelledby="headingNine" data-bs-parent="#accordion1">
-                              <div class="card-body">
-                                <div class="mb-3">
-                                  <label class="col-form-label">URL</label>
-                                  <input class="form-control" type="text" placeholder="Enter url" value="xxxxx">
-                                </div>
-                                <div class="mb-3">
-                                  <label class="col-form-label">Subscription key</label>
-                                  <input class="form-control" type="text" placeholder="Enter subscription key" value="xxxxx">
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-
-                          <div class="card">
-                            <div class="card-header bg-primary" id="headingTen">
-                              <h5 class="mb-0">
-                                <button class="btn btn-link collapsed text-white" data-bs-toggle="collapse" data-bs-target="#collapseTen" aria-expanded="false" aria-controls="collapseTen" data-bs-original-title="" title="">Storage Account</button>
-                              </h5>
-                            </div>
-                            <div class="collapse" id="collapseTen" aria-labelledby="headingTen" data-bs-parent="#accordion1">
-                              <div class="card-body">
-                                <div class="mb-3">
-                                  <label class="col-form-label">Account Name</label>
-                                  <input class="form-control" type="text" placeholder="Enter account name" value="xxxxx">
-                                </div>
-                                <div class="mb-3">
-                                  <label class="col-form-label">Account Key</label>
-                                  <input class="form-control" type="text" placeholder="Enter account key" value="xxxxx">
-                                </div>
-                                <div class="mb-3">
-                                  <label class="col-form-label">Base URL</label>
-                                  <input class="form-control" type="text" placeholder="Enter base url" value="xxxxx">
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-
-                          <div class="card">
-                            <div class="card-header bg-primary" id="headingEleven">
-                              <h5 class="mb-0">
-                                <button class="btn btn-link collapsed text-white" data-bs-toggle="collapse" data-bs-target="#collapseEleven" aria-expanded="false" aria-controls="collapseEleven" data-bs-original-title="" title="">COSMOS DB</button>
-                              </h5>
-                            </div>
-                            <div class="collapse" id="collapseEleven" aria-labelledby="headingEleven" data-bs-parent="#accordion1">
-                              <div class="card-body">
-                                <div class="mb-3">
-                                  <label class="col-form-label">Database Name</label>
-                                  <input class="form-control" type="text" placeholder="Enter database name" value="xxxxx">
-                                </div>
-                                <div class="mb-3">
-                                  <label class="col-form-label">Base Url</label>
-                                  <input class="form-control" type="text" placeholder="Enter base url" value="xxxxx">
-                                </div>
-                                <div class="mb-3">
-                                  <label class="col-form-label">Access Key</label>
-                                  <input class="form-control" type="text" placeholder="Enter access key" value="xxxxx">
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-
-                          <div class="card">
-                            <div class="card-header bg-primary" id="headingTwelve">
-                              <h5 class="mb-0">
-                                <button class="btn btn-link collapsed text-white" data-bs-toggle="collapse" data-bs-target="#collapseTwelve" aria-expanded="false" aria-controls="collapseTwelve" data-bs-original-title="" title="">SQL Server</button>
-                              </h5>
-                            </div>
-                            <div class="collapse" id="collapseTwelve" aria-labelledby="headingTwelve" data-bs-parent="#accordion1">
-                              <div class="card-body">
-                                <div class="mb-3">
-                                  <label class="col-form-label">Base Url</label>
-                                  <input class="form-control" type="text" placeholder="Enter base url" value="xxxxx">
-                                </div>
-                                <div class="mb-3">
-                                  <label class="col-form-label">Username</label>
-                                  <input class="form-control" type="text" placeholder="Enter username" value="xxxxx">
-                                </div>
-                                <div class="mb-3">
-                                  <label class="col-form-label">Password</label>
-                                  <input class="form-control" type="text" placeholder="Enter password" value="xxxxx">
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-
-                          <div class="card">
-                            <div class="card-header bg-primary" id="headingThirtheen">
-                              <h5 class="mb-0">
-                                <button class="btn btn-link collapsed text-white" data-bs-toggle="collapse" data-bs-target="#collapseThirtheen" aria-expanded="false" aria-controls="collapseThirtheen" data-bs-original-title="" title="">Key Vault</button>
-                              </h5>
-                            </div>
-                            <div class="collapse" id="collapseThirtheen" aria-labelledby="headingThirtheen" data-bs-parent="#accordion1">
-                              <div class="card-body">
-                                <div class="mb-3">
-                                  <label class="col-form-label">URL</label>
-                                  <input class="form-control" type="text" placeholder="Enter url" value="xxxxx">
-                                </div>
-                                <div class="mb-3">
-                                  <label class="col-form-label">Client Id</label>
-                                  <input class="form-control" type="text" placeholder="Enter client id" value="xxxxx">
-                                </div>
-                                <div class="mb-3">
-                                  <label class="col-form-label">Client Secret</label>
-                                  <input class="form-control" type="text" placeholder="Enter client secret" value="xxxxx">
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-
-                      <!-- Accordion
-                      <div class="card-body">
-                        <form class="theme-form mega-form">
-                          
-
-                        </form>
-                      </div> -->
-                      <div class="card-footer text-end">
-                        <button class="btn btn-primary" id="av__buildApplication">Build Application</button>
-                        <button class="btn btn-secondary">Cancel</button>
-                      </div>
-                    </div>
                   </div>
                 </div>
               </div>

@@ -123,7 +123,7 @@
                   <li class="sidebar-list">
                     <a class="sidebar-link sidebar-title" style="cursor: pointer;"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-hash"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg><span>Active Studio</span><div class="according-menu"><i class="fa fa-angle-right"></i></div></a>
                     <ul class="sidebar-submenu" style="display: none;">
-                      <li><a href="appfeature.html">App Categories</a></li>
+                      <li><a href="appcategory.html">App Categories</a></li>
                       <li><a href="appfeature.html">App Features</a></li>
                       <li><a href="appfeature.html">App Customization</a></li>
                     </ul>
@@ -173,183 +173,244 @@
                       <!-- Accordion -->
 
                       <div class="card-body">
-                        <div class="default-according style-1 odd-even-style" id="accordion1">
-                          <div class="card">
-                            <div class="card-header bg-primary" id="headingOne">
-                              <h5 class="mb-0">
-                                <button class="btn btn-link text-white collapsed" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne" data-bs-original-title="" title="">Document verification</button>
-                              </h5>
-                            </div>
-                            <div class="collapse" id="collapseOne" aria-labelledby="headingOne" data-bs-parent="#accordion1">
-                              <div class="card-body">
-                                <div class="mb-3">
-                                  <select class="form-select digits" id="exampleFormControlSelect1">
-                                    <option value="veriff">Veriff</option>
-                                  </select>
-                                </div>
-                                <li style="list-style-type: none;">
-                                  <div class="row">
-                                    <div class="col mb-3">
-                                      <label class="col-form-label">Public key</label>
-                                      <input class="form-control" value="xxxxx" type="text" placeholder="Enter public key">
-                                    </div>
-                                    <div class="col mb-3">
-                                      <label class="col-form-label">Private key</label>
-                                      <input class="form-control" value="xxxxx" type="text" placeholder="Enter private key">
-                                    </div>
+                          <div class="default-according style-1 odd-even-style" id="accordion1">
+                              <div class="card">
+                                  <div class="card-header bg-primary" id="headingOne">
+                                      <h5 class="mb-0">
+                                          <button class="btn btn-link text-white collapsed" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne" data-bs-original-title="" title="">KYC Providers- Document verification</button>
+                                      </h5>
                                   </div>
-                                </li>
+                                  <div class="collapse" id="collapseOne" aria-labelledby="headingOne" data-bs-parent="#accordion1">
+                                      <div class="card-body">
+                                          <div class="mb-3">
+                                              <select class="form-select digits" id="exampleFormControlSelect1">
+                                                  <option value="idscango">IDScanGo</option>
+                                                  <option value="jumio">Jumio</option>
+                                                  <option value="veriff" selected>Veriff</option>
+                                              </select>
+                                          </div>
+                                          <li style="list-style-type: none;">
+                                              <div class="row">
+                                                  <div class="col mb-3">
+                                                      <label class="col-form-label">Public key</label>
+                                                      <input class="form-control" value="xxxxx" type="text" placeholder="Enter public key">
+                                                  </div>
+                                                  <div class="col mb-3">
+                                                      <label class="col-form-label">Private key</label>
+                                                      <input class="form-control" value="xxxxx" type="text" placeholder="Enter private key">
+                                                  </div>
+                                              </div>
+                                          </li>
+                                      </div>
+                                  </div>
                               </div>
-                            </div>
-                          </div>
+                              <div class="card">
+                                  <div class="card-header bg-primary" id="headingTwo">
+                                      <h5 class="mb-0">
+                                          <button class="btn btn-link collapsed text-white" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo" data-bs-original-title="" title="">Open Banking Providers</button>
+                                      </h5>
+                                  </div>
+                                  <div class="collapse" id="collapseTwo" aria-labelledby="headingTwo" data-bs-parent="#accordion1">
+                                      <div class="card-body">
+                                          <div class="mb-3">
+                                              <select class="form-select digits" id="exampleFormControlSelect2">
+                                                  <option value="bud">Bud</option>
+                                                  <option value="gocardless">GoCardless</option>
+                                                  <option value="obconnect">OB Connect</option>
+                                                  <option value="yapily" selected>Yapily</option>
+                                                  <option value="plaid">Plaid</option>
+                                                  <option value="tink">Tink</option>
+                                              </select>
+                                          </div>
+                                          <div class="mb-3">
+                                              <label class="col-form-label">Username</label>
+                                              <input class="form-control" type="text" placeholder="Enter username" value="xxxxx">
+                                          </div>
+                                          <div class="mb-3">
+                                              <label class="col-form-label">Password</label>
+                                              <input class="form-control" type="text" placeholder="Enter password" value="xxxxx">
+                                          </div>
+                                      </div>
+                                  </div>
+                              </div>
 
-                          
-                          <div class="card">
-                            <div class="card-header bg-primary" id="headingTwo">
-                              <h5 class="mb-0">
-                                <button class="btn btn-link collapsed text-white" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo" data-bs-original-title="" title="">Account Creation</button>
-                              </h5>
-                            </div>
-                            <div class="collapse" id="collapseTwo" aria-labelledby="headingTwo" data-bs-parent="#accordion1">
-                              <div class="card-body">
-                                <div class="mb-3">
-                                  <select class="form-select digits" id="exampleFormControlSelect2">
-                                    <option value="accomplish">Accomplish</option>
-                                  </select>
-                                </div>
-                                <div class="mb-3">
-                                  <label class="col-form-label">Username</label>
-                                  <input class="form-control" type="text" placeholder="Enter username" value="xxxxx">
-                                </div>
-                                <div class="mb-3">
-                                  <label class="col-form-label">Password</label>
-                                  <input class="form-control" type="text" placeholder="Enter password" value="xxxxx">
-                                </div>
+                              <div class="card">
+                                  <div class="card-header bg-primary" id="headingTwo">
+                                      <h5 class="mb-0">
+                                          <button class="btn btn-link collapsed text-white" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo" data-bs-original-title="" title="">Bank - EMI - Debit Accounts</button>
+                                      </h5>
+                                  </div>
+                                  <div class="collapse" id="collapseTwo" aria-labelledby="headingTwo" data-bs-parent="#accordion1">
+                                      <div class="card-body">
+                                          <div class="mb-3">
+                                              <select class="form-select digits" id="exampleFormControlSelect2">
+                                                  <option value="accomplish" selected>Accomplish</option>
+                                                  <option value="contis">Contis</option>
+                                                  <option value="ezaga">eZaga Axis</option>
+                                                  <option value="railsbank">RailsBank</option>
+                                                  <option value="smb">SMB</option>
+                                              </select>
+                                          </div>
+                                          <div class="mb-3">
+                                              <label class="col-form-label">Username</label>
+                                              <input class="form-control" type="text" placeholder="Enter username" value="xxxxx">
+                                          </div>
+                                          <div class="mb-3">
+                                              <label class="col-form-label">Password</label>
+                                              <input class="form-control" type="text" placeholder="Enter password" value="xxxxx">
+                                          </div>
+                                      </div>
+                                  </div>
                               </div>
-                            </div>
-                          </div>
 
-                          <div class="card">
-                            <div class="card-header bg-primary" id="headingThree">
-                              <h5 class="mb-0">
-                                <button class="btn btn-link collapsed text-white" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree" data-bs-original-title="" title="">Email Service</button>
-                              </h5>
-                            </div>
-                            <div class="collapse" id="collapseThree" aria-labelledby="headingThree" data-bs-parent="#accordion1">
-                              <div class="card-body">
-                                <div class="mb-3">
-                                  <select class="form-select digits" id="exampleFormControlSelect3">
-                                    <option value="sendgrid">Send Grid</option>
-                                  </select>
-                                </div>
-                                <div class="mb-3">
-                                  <label class="col-form-label">Api key</label>
-                                  <input class="form-control" value="xxxxx" type="text" placeholder="Enter Api key">
-                                </div>
-                                <div class="mb-3">
-                                  <label class="col-form-label">Sender Email</label>
-                                  <input class="form-control" value="xxxxx" type="email" placeholder="Enter sender email">
-                                </div>
-                                <div class="mb-3">
-                                  <label class="col-form-label">Sender Name</label>
-                                  <input class="form-control" value="xxxxx" type="text" placeholder="Enter sender name">
-                                </div>
+                              <div class="card">
+                                  <div class="card-header bg-primary" id="headingThree">
+                                      <h5 class="mb-0">
+                                          <button class="btn btn-link collapsed text-white" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree" data-bs-original-title="" title="">Email Service</button>
+                                      </h5>
+                                  </div>
+                                  <div class="collapse" id="collapseThree" aria-labelledby="headingThree" data-bs-parent="#accordion1">
+                                      <div class="card-body">
+                                          <div class="mb-3">
+                                              <select class="form-select digits" id="exampleFormControlSelect3">
+                                                  <option value="sendgrid" selected>Send Grid</option>
+                                              </select>
+                                          </div>
+                                          <div class="mb-3">
+                                              <label class="col-form-label">Api key</label>
+                                              <input class="form-control" value="xxxxx" type="text" placeholder="Enter Api key">
+                                          </div>
+                                          <div class="mb-3">
+                                              <label class="col-form-label">Sender Email</label>
+                                              <input class="form-control" value="xxxxx" type="email" placeholder="Enter sender email">
+                                          </div>
+                                          <div class="mb-3">
+                                              <label class="col-form-label">Sender Name</label>
+                                              <input class="form-control" value="xxxxx" type="text" placeholder="Enter sender name">
+                                          </div>
+                                      </div>
+                                  </div>
                               </div>
-                            </div>
-                          </div>
 
-                          <div class="card">
-                            <div class="card-header bg-primary" id="headingFour">
-                              <h5 class="mb-0">
-                                <button class="btn btn-link collapsed text-white" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour" data-bs-original-title="" title="">SMS Service</button>
-                              </h5>
-                            </div>
-                            <div class="collapse" id="collapseFour" aria-labelledby="headingFour" data-bs-parent="#accordion1">
-                              <div class="card-body">
-                                <div class="mb-3">
-                                  <select class="form-select digits" id="exampleFormControlSelect4">
-                                    <option value="twilio">Twilio</option>
-                                  </select>
-                                </div>
-                                <div class="mb-3">
-                                  <label class="col-form-label">Account SID</label>
-                                  <input class="form-control" value="xxxxx" type="text" placeholder="Enter account SID">
-                                </div>
-                                <div class="mb-3">
-                                  <label class="col-form-label">Account Token</label>
-                                  <input class="form-control" value="xxxxx" type="text" placeholder="Enter account token">
-                                </div>
-                                <div class="mb-3">
-                                  <label class="col-form-label">Sender Mobile Number</label>
-                                  <input class="form-control" value="xxxxx" type="text" placeholder="Enter sender mobile number">
-                                </div>
+                              <div class="card">
+                                  <div class="card-header bg-primary" id="headingFour">
+                                      <h5 class="mb-0">
+                                          <button class="btn btn-link collapsed text-white" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour" data-bs-original-title="" title="">Mobile SMS Service</button>
+                                      </h5>
+                                  </div>
+                                  <div class="collapse" id="collapseFour" aria-labelledby="headingFour" data-bs-parent="#accordion1">
+                                      <div class="card-body">
+                                          <div class="mb-3">
+                                              <select class="form-select digits" id="exampleFormControlSelect4">
+                                                  <option value="twilio" selected>Twilio</option>
+                                              </select>
+                                          </div>
+                                          <div class="mb-3">
+                                              <label class="col-form-label">Account SID</label>
+                                              <input class="form-control" value="xxxxx" type="text" placeholder="Enter account SID">
+                                          </div>
+                                          <div class="mb-3">
+                                              <label class="col-form-label">Account Token</label>
+                                              <input class="form-control" value="xxxxx" type="text" placeholder="Enter account token">
+                                          </div>
+                                          <div class="mb-3">
+                                              <label class="col-form-label">Sender Mobile Number</label>
+                                              <input class="form-control" value="xxxxx" type="text" placeholder="Enter sender mobile number">
+                                          </div>
+                                      </div>
+                                  </div>
                               </div>
-                            </div>
-                          </div>
 
-                          <div class="card">
-                            <div class="card-header bg-primary" id="headingFive">
-                              <h5 class="mb-0">
-                                <button class="btn btn-link collapsed text-white" data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive" data-bs-original-title="" title="">Iban Validation Service</button>
-                              </h5>
-                            </div>
-                            <div class="collapse" id="collapseFive" aria-labelledby="headingFive" data-bs-parent="#accordion1">
-                              <div class="card-body">
-                                <div class="mb-3">
-                                  <select class="form-select digits" id="exampleFormControlSelect5">
-                                    <option value="iban">Iban</option>
-                                  </select>
-                                </div>
-                                <div class="mb-3">
-                                  <label class="col-form-label">Api Key</label>
-                                  <input class="form-control" value="xxxxx" type="text" placeholder="Enter Api Key">
-                                </div>
+                              <div class="card">
+                                  <div class="card-header bg-primary" id="headingFive">
+                                      <h5 class="mb-0">
+                                          <button class="btn btn-link collapsed text-white" data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive" data-bs-original-title="" title="">Account info validators - IBAN</button>
+                                      </h5>
+                                  </div>
+                                  <div class="collapse" id="collapseFive" aria-labelledby="headingFive" data-bs-parent="#accordion1">
+                                      <div class="card-body">
+                                          <div class="mb-3">
+                                              <select class="form-select digits" id="exampleFormControlSelect5">
+                                                  <option value="iban" selected>Iban</option>
+                                                  <option value="wise">Wise</option>
+                                                  <option value="wise">Loqate</option>
+                                              </select>
+                                          </div>
+                                          <div class="mb-3">
+                                              <label class="col-form-label">Api Key</label>
+                                              <input class="form-control" value="xxxxx" type="text" placeholder="Enter Api Key">
+                                          </div>
+                                      </div>
+                                  </div>
                               </div>
-                            </div>
-                          </div>
 
-                          <div class="card">
-                            <div class="card-header bg-primary" id="headingSix">
-                              <h5 class="mb-0">
-                                <button class="btn btn-link collapsed text-white" data-bs-toggle="collapse" data-bs-target="#collapseSix" aria-expanded="false" aria-controls="collapseSix" data-bs-original-title="" title="">Place API Service</button>
-                              </h5>
-                            </div>
-                            <div class="collapse" id="collapseSix" aria-labelledby="headingSix" data-bs-parent="#accordion1">
-                              <div class="card-body">
-                                <div class="mb-3">
-                                  <select class="form-select digits" id="exampleFormControlSelect6">
-                                    <option value="googleplace">Google Place API</option>
-                                  </select>
-                                </div>
-                                <div class="mb-3">
-                                  <label class="col-form-label">Api Key</label>
-                                  <input class="form-control" value="xxxxx" type="text" placeholder="Enter Api Key">
-                                </div>
+                              <div class="card">
+                                  <div class="card-header bg-primary" id="headingSix">
+                                      <h5 class="mb-0">
+                                          <button class="btn btn-link collapsed text-white" data-bs-toggle="collapse" data-bs-target="#collapseSix" aria-expanded="false" aria-controls="collapseSix" data-bs-original-title="" title="">Location Service providers - Google</button>
+                                      </h5>
+                                  </div>
+                                  <div class="collapse" id="collapseSix" aria-labelledby="headingSix" data-bs-parent="#accordion1">
+                                      <div class="card-body">
+                                          <div class="mb-3">
+                                              <select class="form-select digits" id="exampleFormControlSelect6">
+                                                  <option value="googleplace" selected>Google Place API</option>
+                                              </select>
+                                          </div>
+                                          <div class="mb-3">
+                                              <label class="col-form-label">Api Key</label>
+                                              <input class="form-control" value="xxxxx" type="text" placeholder="Enter Api Key">
+                                          </div>
+                                      </div>
+                                  </div>
                               </div>
-                            </div>
-                          </div>
 
-                          <div class="card">
-                            <div class="card-header bg-primary" id="headingSeven">
-                              <h5 class="mb-0">
-                                <button class="btn btn-link collapsed text-white" data-bs-toggle="collapse" data-bs-target="#collapseSeven" aria-expanded="false" aria-controls="collapseSeven" data-bs-original-title="" title="">Currency Convertor Service</button>
-                              </h5>
-                            </div>
-                            <div class="collapse" id="collapseSeven" aria-labelledby="headingSeven" data-bs-parent="#accordion1">
-                              <div class="card-body">
-                                <div class="mb-3">
-                                  <select class="form-select digits" id="exampleFormControlSelect7">
-                                    <option value="openexchange">Open Exchange Api</option>
-                                  </select>
-                                </div>
-                                <div class="mb-3">
-                                  <label class="col-form-label">Api Key</label>
-                                  <input class="form-control" value="xxxxx" type="text" placeholder="Enter Api Key">
-                                </div>
+                              <div class="card">
+                                  <div class="card-header bg-primary" id="headingSeven">
+                                      <h5 class="mb-0">
+                                          <button class="btn btn-link collapsed text-white" data-bs-toggle="collapse" data-bs-target="#collapseSeven" aria-expanded="false" aria-controls="collapseSeven" data-bs-original-title="" title="">FX - Rate Service Providers</button>
+                                      </h5>
+                                  </div>
+                                  <div class="collapse" id="collapseSeven" aria-labelledby="headingSeven" data-bs-parent="#accordion1">
+                                      <div class="card-body">
+                                          <div class="mb-3">
+                                              <select class="form-select digits" id="exampleFormControlSelect7">
+                                                  <option value="openexchange" selected>Open Exchange Api</option>
+                                              </select>
+                                          </div>
+                                          <div class="mb-3">
+                                              <label class="col-form-label">Api Key</label>
+                                              <input class="form-control" value="xxxxx" type="text" placeholder="Enter Api Key">
+                                          </div>
+                                      </div>
+                                  </div>
                               </div>
-                            </div>
+
+                              <div class="card">
+                                  <div class="card-header bg-primary" id="heading8">
+                                      <h5 class="mb-0">
+                                          <button class="btn btn-link collapsed text-white" data-bs-toggle="collapse" data-bs-target="#collapse8" aria-expanded="false" aria-controls="collapse8" data-bs-original-title="" title="">AML Checks  Fraud / PEP / SANCTION</button>
+                                      </h5>
+                                  </div>
+                                  <div class="collapse" id="collapse8" aria-labelledby="heading8" data-bs-parent="#accordion1">
+                                      <div class="card-body">
+                                          <div class="mb-3">
+                                              <select class="form-select digits" id="exampleFormControlSelect8">
+                                                  <option value="cifas">CIFAS</option>
+                                                  <option value="complyadvantage">Comply Advantage</option>
+                                                  <option value="trapets">Trapets</option>
+                                                  <option value="veriff"selected >Veriff</option>
+                                              </select>
+                                          </div>
+                                          <div class="mb-3">
+                                              <label class="col-form-label">Api Key</label>
+                                              <input class="form-control" value="xxxxx" type="text" placeholder="Enter Api Key">
+                                          </div>
+                                      </div>
+                                  </div>
+                              </div>
+
                           </div>
-                        </div>
                       </div>
 
                       <!-- Accordion
@@ -361,7 +422,7 @@
                       </div> -->
                       <div class="card-footer text-end">
                         <button class="btn btn-primary" id="gotoServices">Continue</button>
-                        <button class="btn btn-secondary">Cancel</button>
+                        <a class="btn btn-secondary" href="appfeature.html">Back</a>
                       </div>
                     </div>
                   </div>
