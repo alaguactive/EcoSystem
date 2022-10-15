@@ -69,10 +69,10 @@ $(function () {
         </div>`
         //$("#av__appMainFeaturesList > div").addClass("d-none");
         $("#modulefeature__" + result ).removeClass("d-none");
-        $("#chooseText").addClass("d-none");
+        // $("#chooseText").addClass("d-none");
     }
     else{
-      $("#chooseText").removeClass("d-none");
+      // $("#chooseText").removeClass("d-none");
       $("#modulefeature__" + result ).addClass("d-none");
     }
   }

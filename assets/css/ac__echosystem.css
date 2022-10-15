@@ -556,3 +556,12 @@
 #chooseText{
   padding: 30px;
 }
+
+.checkbox label{
+  margin-top: 0;
+}
+
+.appFeature-info{
+  position: absolute;
+  left: 30%;
+}
