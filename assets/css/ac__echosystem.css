@@ -67,6 +67,7 @@
 }
 .page-wrapper.compact-wrapper .page-body-wrapper .page-body {
     background: #dadada;
+    margin-bottom: 30px;
 }
 .appScreen img {
     border: 3px solid #DFE0E6;
@@ -553,7 +554,7 @@
     margin: 0 0 0 10px;
 }
 
-#chooseText{
+.chooseText{
   padding: 30px;
 }
 
@@ -564,4 +565,103 @@
 .appFeature-info{
   position: absolute;
   left: 30%;
+}
+
+.fixedBuildButton{
+  position: fixed;
+  bottom: 10px;
+}
+
+#fixedBuildButtonRow{
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* footer{
+  position: fixed;
+} */
+
+.fixedButton{
+  position: fixed;
+  overflow: hidden;
+  bottom: -10px;
+  padding: 0;
+}
+
+#asideBar{
+  overflow: hidden;
+}
+
+#asideBar:hover{
+  height: 630px;
+  overflow: auto;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+  box-shadow: inset 0 0 5px white; 
+  border-radius: 10px;
+}
+ 
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background: grey; 
+  opacity: 0.5;
+  border-radius: 10px;
+}
+
+/* Handle on hover
+::-webkit-scrollbar-thumb:hover {
+  background: #18a2d9; 
+} */
+
+
+.fixedRow{
+  display: flex;
+  justify-content: flex-end;
+}
+
+@media only screen and (max-width: 668px){
+  #av__QRDisplay {
+      display: flex;
+      align-items: center;
+      flex-direction: column;
+  }
+  #qrdetails{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+  .form-control{
+    width: 100%;
+  }
+  #qrScanAndLabel{
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+  }
+  #phonePreview ul{
+    margin-top: 0;
+  }
+}
+
+@media only screen and (max-width: 576px){
+  #pills-icontab{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  #android_button {
+    width: 50%;
+    text-align: center;
+  }
+  #apple_button {
+    width: 50%;
+    text-align: center;
+  }
 }

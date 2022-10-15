@@ -93,8 +93,8 @@ $(function () {
           </div>
           <div class="screenInformations ps-5">
             <h2>${dataResult[x].screenTitle}</h2>
-            <span>${dataResult[x].priceSymbol} ${dataResult[x].screenPrice}</span>
-            <span>${dataResult[x].developmentDuration}</span>
+            <span>${dataResult[x].priceSymbol} <b style="font-size:15px;">X,XXX</b></span>
+            <span><b style="font-size:15px;">N </b>days</span>
             <span>${dataResult[x].screenDescription}</span>
           </div>
         </div>`;

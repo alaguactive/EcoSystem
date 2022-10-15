@@ -20,7 +20,7 @@ var config = {
 $.ajax(config).done(function (response) {
   $(".rocket").hide();
   var htmlElement = `<div class="col-md-6"><img src="data:image/png;base64, ${response.data.qrImageUrl}" id="qrscanner" class="img-fluid"  alt="" /></div>
-  <div class="col-md-6">
+  <div class="col-md-6" id="qrdetails">
   <div class="card-body">
   <form class="theme-form" id="qrScanAndLabel">
     <div class="mb-3 row labelItem">
@@ -45,6 +45,16 @@ $.ajax(config).done(function (response) {
   </div>
   </div>`;
   $('#av__QRDisplay').html(htmlElement);
+
+  var htmlButton = `<div class="card">
+  <div class="card-body">
+    <ul class="nav nav-pills justify-content-center mt-5 tab-pane fade show active" id="pills-icontab" role="tablist">
+      <li class="nav-item" id="android_button"><a class="nav-link active" id="pills-iconhome-tab" data-bs-toggle="pill" href="#pills-iconhome" role="tab" aria-controls="pills-iconhome" aria-selected="true"><i class="icofont icofont-smart-phone"></i>Android</a></li>
+      <li class="nav-item" id="apple_button"><a class="nav-link" id="pills-iconhome-tab" data-bs-toggle="pill" href="#pills-iconhome" role="tab" aria-controls="pills-iconhome" aria-selected="true"><i class="icofont icofont-brand-apple"></i>Apple</a></li>
+    </ul>
+  </div>
+</div>`;
+$('#phonePreview').html(htmlButton);
 });
 }
 
