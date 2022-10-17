@@ -74,8 +74,8 @@ function bindMainFeatures(result) {
         </div>
         <div class="screenInformations ps-5">
           <h2>${dataResult[x].screenTitle}</h2>
-          <span>${dataResult[x].priceSymbol} ${dataResult[x].screenPrice}</span>
-          <span>${dataResult[x].developmentDuration}</span>
+          <span>${dataResult[x].priceSymbol} <b style="font-size:14px;">X,XXX</b></span>
+          <span><b style="font-size:14px;">N </b>days</span>
           <span>${dataResult[x].screenDescription}</span>
         </div>
       </div>`;
@@ -139,8 +139,8 @@ function bindinnerSidebarFeatures(data) {
       </div>
       <div class="appFeature-info">
         <span>${data[j].screenTitle}</span>
-        <span>${data[j].priceSymbol} ${data[j].screenPrice}</span>
-        <span>${data[j].developmentDuration}</span>
+        <span>${data[j].priceSymbol} <b style="font-size:13px;">X,XXX</b></span>
+        <span><b style="font-size:13px;">N    </b>days</span>
       </div>
       <div class="appFeature-actions">
         <ul>
