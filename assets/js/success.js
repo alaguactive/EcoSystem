@@ -26,19 +26,19 @@ $.ajax(config).done(function (response) {
     <div class="mb-3 row labelItem">
       <label class="col-sm-3 col-form-label text-start" for="inputEmail3">DemoCode</label>
       <div class="col-sm-9">
-        <input class="form-control formControlWidth" id="inputEmail3" type="email" value= ${response.data.demoCode} placeholder="Email" data-bs-original-title="" title="">
+        <input readonly class="form-control formControlWidth" id="inputEmail3" type="email" value= ${response.data.demoCode} placeholder="Email" data-bs-original-title="" title="">
       </div>
     </div>
     <div class="mb-3 row labelItem">
       <label class="col-sm-3 col-form-label text-start" for="inputEmail3">UserName</label>
       <div class="col-sm-9">
-        <input class="form-control formControlWidth" id="inputEmail3" type="email" value=${response.data.userName} placeholder="Email" data-bs-original-title="" title="">
+        <input readonly class="form-control formControlWidth" id="inputEmail3" type="email" value=${response.data.userName} placeholder="Email" data-bs-original-title="" title="">
       </div>
     </div>
     <div class="mb-3 row labelItem">
       <label class="col-sm-3 col-form-label text-start" for="inputEmail3">Password</label>
       <div class="col-sm-9">
-        <input class="form-control formControlWidth" id="inputEmail3" type="email" value=${response.data.password} placeholder="Email" autocomplete="off" data-bs-original-title="" title="">
+        <input readonly class="form-control formControlWidth" id="inputEmail3" type="email" value=${response.data.password} placeholder="Email" autocomplete="off" data-bs-original-title="" title="">
       </div>
     </div>
   </form>
@@ -48,7 +48,7 @@ $.ajax(config).done(function (response) {
 
   var htmlButton = `<div class="card">
   <div class="card-body">
-    <ul class="nav nav-pills justify-content-center mt-5 tab-pane fade show active" id="pills-icontab" role="tablist">
+    <ul class="nav nav-pills justify-content-center fd-row mt-5 tab-pane fade show active" id="pills-icontab" role="tablist">
       <li class="nav-item" id="android_button"><a class="nav-link active" id="pills-iconhome-tab" data-bs-toggle="pill" href="#pills-iconhome" role="tab" aria-controls="pills-iconhome" aria-selected="true"><i class="icofont icofont-smart-phone"></i>Android</a></li>
       <li class="nav-item" id="apple_button"><a class="nav-link" id="pills-iconhome-tab" data-bs-toggle="pill" href="#pills-iconhome" role="tab" aria-controls="pills-iconhome" aria-selected="true"><i class="icofont icofont-brand-apple"></i>Apple</a></li>
     </ul>

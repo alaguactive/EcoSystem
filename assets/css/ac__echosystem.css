@@ -36,6 +36,7 @@
 .appFeature-actions {
     display: flex;
     align-items: center;
+    margin-left: auto;
 }
 .appFeature-actions ul {
     display: flex;
@@ -59,7 +60,7 @@
     border-radius: 5px;
 }
 .appFeatureRow {
-    justify-content: space-between;
+    justify-content: flex-start;
     margin-bottom: 1px;
     padding: 10px;
     background: #ebebeb;
@@ -73,7 +74,10 @@
     border: 3px solid #DFE0E6;
     border-radius: 35px;
     height: 100%;
-    max-height: 450px;
+    height: auto;
+    width: 320px;
+    max-width: 320px;
+    object-fit: contain;
 }
 .screenInformations span,
 .screenInformations p {
@@ -507,11 +511,6 @@
     margin-left: 5px;
   }
 
-  .cardHeader{
-    display: flex;
-
-  }
-
   #av__appMainFeaturesList{
     width: 100%;
   }
@@ -562,10 +561,10 @@
   margin-top: 0;
 }
 
-.appFeature-info{
+/* .appFeature-info{
   position: absolute;
   left: 30%;
-}
+} */
 
 .fixedBuildButton{
   position: fixed;
@@ -624,6 +623,12 @@
   display: flex;
   justify-content: flex-end;
 }
+.footer {
+  display: flex;
+  width: 100%;
+  margin: 0;
+}
+.fd-row { flex-direction: row !important;}
 
 @media only screen and (max-width: 668px){
   #av__QRDisplay {
@@ -664,4 +669,38 @@
     width: 50%;
     text-align: center;
   }
+}
+@media only screen and (max-width: 768px){
+  .hero-home img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+}
+.hero-home {
+  height: 100vh !important;
+}
+.home .page-wrapper.compact-wrapper .page-body-wrapper .page-body, .home .page-wrapper.compact-wrapper .page-body-wrapper, .home .page-wrapper.compact-wrapper {
+  background: #f0effd;
+}
+.page-wrapper.compact-wrapper .page-body-wrapper .page-body { background: none;}
+.default-according .card+.card { margin: 0 !important;}
+.default-according .card .checkbox label { margin: 0;}
+.default-according .card .card-header, .default-according .av__appFeatureBody .card-body { padding-left: 0 !important; padding-right: 0 !important;}
+.mainfeatures .features {
+  flex-direction: column;
+}
+.screenInformations {
+  padding: 10px 0 0 0 !important;
+  text-align: left;
+}
+.appScreen img { width: 100%; }
+}
+@media(min-width: 1024px) {
+  .footer {
+    position: fixed;
+    width: 100%;
+    margin: 0;
+  }
+  .page-wrapper { padding-bottom: 90px;}
 }
