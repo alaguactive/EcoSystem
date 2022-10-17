@@ -1020,7 +1020,9 @@
     <Content Include="assets\images\logo\logo-icon.png" />
     <Content Include="assets\images\logo\logo-old.png" />
     <Content Include="assets\images\logo\logo.png" />
+    <Content Include="assets\images\logo\Logo.svg" />
     <Content Include="assets\images\logo\logo_dark.png" />
+    <Content Include="assets\images\logo\Vector.png" />
     <Content Include="assets\images\masonry\1.jpg" />
     <Content Include="assets\images\masonry\10.jpg" />
     <Content Include="assets\images\masonry\11.jpg" />

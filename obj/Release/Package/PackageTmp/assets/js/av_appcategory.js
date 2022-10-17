@@ -315,4 +315,10 @@ $(function () {
           $(current).parent().parent().parent().parent().find('.appFeature-actions ul li.feature__delete span').remove();
             
           }
-        }
+}
+
+function buildnow() {
+
+    if (document.querySelector("#checkbox__1").checked || document.querySelector("#checkbox__1001").checked)
+        window.location = 'appfeature.html';
+    }
