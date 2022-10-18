@@ -74,7 +74,7 @@
     border: 3px solid #DFE0E6;
     border-radius: 35px;
     height: 100%;
-    height: auto;
+    height: 600px;
     width: 320px;
     max-width: 320px;
     object-fit: contain;
