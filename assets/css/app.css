@@ -191,3 +191,11 @@ footer{
 #contactUs:hover i, #connect:hover i {
     color:white;
 }
+
+#progress{
+    border: 1px solid black;
+    border-radius: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
