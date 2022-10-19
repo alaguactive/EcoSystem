@@ -1,0 +1,468 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tns="http://services.fdh.co.mw/CashToAccount/v1.0.0" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="PaisaCashToAccount" targetNamespace="http://services.fdh.co.mw/CashToAccount/v1.0.0">
+  <wsdl:types>
+    <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" targetNamespace="http://services.fdh.co.mw/CashToAccount/v1.0.0">
+      <xs:import namespace="http://schemas.datacontract.org/2004/07/FDH.PaisaCashToAccount" />
+      <xs:element name="GetSessionTokenRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="ClientId" nillable="true" type="xs:string" />
+            <xs:element minOccurs="0" name="Password" nillable="true" type="xs:string" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetSessionTokenResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="SessionToken" nillable="true" type="xs:string" />
+            <xs:element minOccurs="0" name="SessionExpiryTime" nillable="true" type="xs:string" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/FDH.PaisaCashToAccount" name="ResponseHeader" nillable="true" type="q1:ResponseHeader" />
+      <xs:element name="ExpireSessionTokenRequest">
+        <xs:complexType>
+          <xs:sequence />
+        </xs:complexType>
+      </xs:element>
+      <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/FDH.PaisaCashToAccount" name="RequestHeader" nillable="true" type="q2:RequestHeader" />
+      <xs:element name="ExpireSessionTokenResponse">
+        <xs:complexType>
+          <xs:sequence />
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="TransferRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/FDH.PaisaCashToAccount" minOccurs="0" name="Transaction" nillable="true" type="q3:Transaction" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="TransferResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/FDH.PaisaCashToAccount" minOccurs="0" name="TransactionSummary" nillable="true" type="q4:TransactionSummary" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="VerifyAccountNumberRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="AccountNumber" nillable="true" type="xs:string" />
+            <xs:element minOccurs="0" name="BankCode" nillable="true" type="xs:string" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="VerifyAccountNumberResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q5="http://schemas.datacontract.org/2004/07/FDH.PaisaCashToAccount" minOccurs="0" name="AccountDetail" nillable="true" type="q5:AccountDetail" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="VerifyWalletNumberRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="AccountNumber" nillable="true" type="xs:string" />
+            <xs:element minOccurs="0" name="BankCode" nillable="true" type="xs:string" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="VerifyWalletNumberResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q6="http://schemas.datacontract.org/2004/07/FDH.PaisaCashToAccount" minOccurs="0" name="AccountDetail" nillable="true" type="q6:AccountDetail" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="QueryTransactionRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="SerialNumber" nillable="true" type="xs:string" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="QueryTransactionResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q7="http://schemas.datacontract.org/2004/07/FDH.PaisaCashToAccount" minOccurs="0" name="TransactionDetail" nillable="true" type="q7:TransactionDetail" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetBalanceRequest">
+        <xs:complexType>
+          <xs:sequence />
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetBalanceResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q8="http://schemas.datacontract.org/2004/07/FDH.PaisaCashToAccount" minOccurs="0" name="BalanceDetail" nillable="true" type="q8:BalanceDetail" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:schema>
+    <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://schemas.microsoft.com/2003/10/Serialization/" attributeFormDefault="qualified" elementFormDefault="qualified" targetNamespace="http://schemas.microsoft.com/2003/10/Serialization/">
+      <xs:element name="anyType" nillable="true" type="xs:anyType" />
+      <xs:element name="anyURI" nillable="true" type="xs:anyURI" />
+      <xs:element name="base64Binary" nillable="true" type="xs:base64Binary" />
+      <xs:element name="boolean" nillable="true" type="xs:boolean" />
+      <xs:element name="byte" nillable="true" type="xs:byte" />
+      <xs:element name="dateTime" nillable="true" type="xs:dateTime" />
+      <xs:element name="decimal" nillable="true" type="xs:decimal" />
+      <xs:element name="double" nillable="true" type="xs:double" />
+      <xs:element name="float" nillable="true" type="xs:float" />
+      <xs:element name="int" nillable="true" type="xs:int" />
+      <xs:element name="long" nillable="true" type="xs:long" />
+      <xs:element name="QName" nillable="true" type="xs:QName" />
+      <xs:element name="short" nillable="true" type="xs:short" />
+      <xs:element name="string" nillable="true" type="xs:string" />
+      <xs:element name="unsignedByte" nillable="true" type="xs:unsignedByte" />
+      <xs:element name="unsignedInt" nillable="true" type="xs:unsignedInt" />
+      <xs:element name="unsignedLong" nillable="true" type="xs:unsignedLong" />
+      <xs:element name="unsignedShort" nillable="true" type="xs:unsignedShort" />
+      <xs:element name="char" nillable="true" type="tns:char" />
+      <xs:simpleType name="char">
+        <xs:restriction base="xs:int" />
+      </xs:simpleType>
+      <xs:element name="duration" nillable="true" type="tns:duration" />
+      <xs:simpleType name="duration">
+        <xs:restriction base="xs:duration">
+          <xs:pattern value="\-?P(\d*D)?(T(\d*H)?(\d*M)?(\d*(\.\d*)?S)?)?" />
+          <xs:minInclusive value="-P10675199DT2H48M5.4775808S" />
+          <xs:maxInclusive value="P10675199DT2H48M5.4775807S" />
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:element name="guid" nillable="true" type="tns:guid" />
+      <xs:simpleType name="guid">
+        <xs:restriction base="xs:string">
+          <xs:pattern value="[\da-fA-F]{8}-[\da-fA-F]{4}-[\da-fA-F]{4}-[\da-fA-F]{4}-[\da-fA-F]{12}" />
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:attribute name="FactoryType" type="xs:QName" />
+      <xs:attribute name="Id" type="xs:ID" />
+      <xs:attribute name="Ref" type="xs:IDREF" />
+    </xs:schema>
+    <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://schemas.datacontract.org/2004/07/FDH.PaisaCashToAccount" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/FDH.PaisaCashToAccount">
+      <xs:complexType name="ResponseHeader">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="ResponseCode" type="xs:int" />
+          <xs:element minOccurs="0" name="ResponseMessage" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ResponseHeader" nillable="true" type="tns:ResponseHeader" />
+      <xs:complexType name="RequestHeader">
+        <xs:sequence>
+          <xs:element name="SessionToken" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="MessageId" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="RequestHeader" nillable="true" type="tns:RequestHeader" />
+      <xs:complexType name="Transaction">
+        <xs:sequence>
+          <xs:element name="Sender" nillable="true" type="tns:Sender" />
+          <xs:element name="Beneficiary" nillable="true" type="tns:Beneficiary" />
+          <xs:element name="Amount" type="xs:double" />
+          <xs:element name="Currency" nillable="true" type="xs:string" />
+          <xs:element name="BankCode" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="FundsSource" nillable="true" type="xs:string" />
+          <xs:element name="SerialNumber" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="Reason" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="TransactionDateTime" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="Reserve1" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="Reserve2" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="Reserve3" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="Transaction" nillable="true" type="tns:Transaction" />
+      <xs:complexType name="Sender">
+        <xs:sequence>
+          <xs:element name="Name" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="Sender" nillable="true" type="tns:Sender" />
+      <xs:complexType name="Beneficiary">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="AccountNumber" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="PhoneNumber" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="Beneficiary" nillable="true" type="tns:Beneficiary" />
+      <xs:complexType name="TransactionSummary">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Sender" nillable="true" type="tns:Sender" />
+          <xs:element minOccurs="0" name="Beneficiary" nillable="true" type="tns:Beneficiary" />
+          <xs:element minOccurs="0" name="Amount" type="xs:double" />
+          <xs:element minOccurs="0" name="TransactionReference" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="TransactionSummary" nillable="true" type="tns:TransactionSummary" />
+      <xs:complexType name="AccountDetail">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="AccountNumber" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="AccountName" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="AccountBranch" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="BankName" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="BankCode" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="AccountDetail" nillable="true" type="tns:AccountDetail" />
+      <xs:complexType name="TransactionDetail">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="SerialNumber" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="Id" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="TransactionReference" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="Type" type="xs:int" />
+          <xs:element minOccurs="0" name="Status" type="xs:int" />
+          <xs:element minOccurs="0" name="Sender" nillable="true" type="tns:Sender" />
+          <xs:element minOccurs="0" name="Beneficiary" nillable="true" type="tns:Beneficiary" />
+          <xs:element minOccurs="0" name="Amount" type="xs:double" />
+          <xs:element minOccurs="0" name="Currency" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="BankCode" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="FundsSource" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="Reason" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="TransactionDateTime" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="ReceivedAt" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="CommitedAt" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="FailedAt" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="ReversedAt" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="ReasonForReversal" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="TransactionDetail" nillable="true" type="tns:TransactionDetail" />
+      <xs:complexType name="BalanceDetail">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Currency" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="Balance" type="xs:double" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="BalanceDetail" nillable="true" type="tns:BalanceDetail" />
+    </xs:schema>
+  </wsdl:types>
+  <wsdl:message name="GetSessionTokenRequest">
+    <wsdl:part name="parameters" element="tns:GetSessionTokenRequest" />
+  </wsdl:message>
+  <wsdl:message name="GetSessionTokenResponse">
+    <wsdl:part name="parameters" element="tns:GetSessionTokenResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetSessionTokenResponse_Headers">
+    <wsdl:part name="ResponseHeader" element="tns:ResponseHeader" />
+  </wsdl:message>
+  <wsdl:message name="ExpireSessionTokenRequest">
+    <wsdl:part name="parameters" element="tns:ExpireSessionTokenRequest" />
+  </wsdl:message>
+  <wsdl:message name="ExpireSessionTokenRequest_Headers">
+    <wsdl:part name="RequestHeader" element="tns:RequestHeader" />
+  </wsdl:message>
+  <wsdl:message name="ExpireSessionTokenResponse">
+    <wsdl:part name="parameters" element="tns:ExpireSessionTokenResponse" />
+  </wsdl:message>
+  <wsdl:message name="ExpireSessionTokenResponse_Headers">
+    <wsdl:part name="ResponseHeader" element="tns:ResponseHeader" />
+  </wsdl:message>
+  <wsdl:message name="TransferRequest">
+    <wsdl:part name="parameters" element="tns:TransferRequest" />
+  </wsdl:message>
+  <wsdl:message name="TransferRequest_Headers">
+    <wsdl:part name="RequestHeader" element="tns:RequestHeader" />
+  </wsdl:message>
+  <wsdl:message name="TransferResponse">
+    <wsdl:part name="parameters" element="tns:TransferResponse" />
+  </wsdl:message>
+  <wsdl:message name="TransferResponse_Headers">
+    <wsdl:part name="ResponseHeader" element="tns:ResponseHeader" />
+  </wsdl:message>
+  <wsdl:message name="VerifyAccountNumberRequest">
+    <wsdl:part name="parameters" element="tns:VerifyAccountNumberRequest" />
+  </wsdl:message>
+  <wsdl:message name="VerifyAccountNumberRequest_Headers">
+    <wsdl:part name="RequestHeader" element="tns:RequestHeader" />
+  </wsdl:message>
+  <wsdl:message name="VerifyAccountNumberResponse">
+    <wsdl:part name="parameters" element="tns:VerifyAccountNumberResponse" />
+  </wsdl:message>
+  <wsdl:message name="VerifyAccountNumberResponse_Headers">
+    <wsdl:part name="ResponseHeader" element="tns:ResponseHeader" />
+  </wsdl:message>
+  <wsdl:message name="VerifyWalletNumberRequest">
+    <wsdl:part name="parameters" element="tns:VerifyWalletNumberRequest" />
+  </wsdl:message>
+  <wsdl:message name="VerifyWalletNumberRequest_Headers">
+    <wsdl:part name="RequestHeader" element="tns:RequestHeader" />
+  </wsdl:message>
+  <wsdl:message name="VerifyWalletNumberResponse">
+    <wsdl:part name="parameters" element="tns:VerifyWalletNumberResponse" />
+  </wsdl:message>
+  <wsdl:message name="VerifyWalletNumberResponse_Headers">
+    <wsdl:part name="ResponseHeader" element="tns:ResponseHeader" />
+  </wsdl:message>
+  <wsdl:message name="QueryTransactionRequest">
+    <wsdl:part name="parameters" element="tns:QueryTransactionRequest" />
+  </wsdl:message>
+  <wsdl:message name="QueryTransactionRequest_Headers">
+    <wsdl:part name="RequestHeader" element="tns:RequestHeader" />
+  </wsdl:message>
+  <wsdl:message name="QueryTransactionResponse">
+    <wsdl:part name="parameters" element="tns:QueryTransactionResponse" />
+  </wsdl:message>
+  <wsdl:message name="QueryTransactionResponse_Headers">
+    <wsdl:part name="ResponseHeader" element="tns:ResponseHeader" />
+  </wsdl:message>
+  <wsdl:message name="GetBalanceRequest">
+    <wsdl:part name="parameters" element="tns:GetBalanceRequest" />
+  </wsdl:message>
+  <wsdl:message name="GetBalanceRequest_Headers">
+    <wsdl:part name="RequestHeader" element="tns:RequestHeader" />
+  </wsdl:message>
+  <wsdl:message name="GetBalanceResponse">
+    <wsdl:part name="parameters" element="tns:GetBalanceResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetBalanceResponse_Headers">
+    <wsdl:part name="ResponseHeader" element="tns:ResponseHeader" />
+  </wsdl:message>
+  <wsdl:portType name="IPaisaCashToAccount">
+    <wsdl:operation name="GetSessionToken">
+      <wsdl:input wsaw:Action="http://services.fdh.co.mw/CashToAccount/v1.0.0/IPaisaCashToAccount/GetSessionToken" name="GetSessionTokenRequest" message="tns:GetSessionTokenRequest" />
+      <wsdl:output wsaw:Action="http://services.fdh.co.mw/CashToAccount/v1.0.0/IPaisaCashToAccount/GetSessionTokenResponse" name="GetSessionTokenResponse" message="tns:GetSessionTokenResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="ExpireSessionToken">
+      <wsdl:input wsaw:Action="http://services.fdh.co.mw/CashToAccount/v1.0.0/IPaisaCashToAccount/ExpireSessionToken" name="ExpireSessionTokenRequest" message="tns:ExpireSessionTokenRequest" />
+      <wsdl:output wsaw:Action="http://services.fdh.co.mw/CashToAccount/v1.0.0/IPaisaCashToAccount/ExpireSessionTokenResponse" name="ExpireSessionTokenResponse" message="tns:ExpireSessionTokenResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="TransferToAccount">
+      <wsdl:input wsaw:Action="http://services.fdh.co.mw/CashToAccount/v1.0.0/IPaisaCashToAccount/TransferToAccount" name="TransferRequest" message="tns:TransferRequest" />
+      <wsdl:output wsaw:Action="http://services.fdh.co.mw/CashToAccount/v1.0.0/IPaisaCashToAccount/TransferToAccountResponse" name="TransferResponse" message="tns:TransferResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="TransferToWallet">
+      <wsdl:input wsaw:Action="http://services.fdh.co.mw/CashToAccount/v1.0.0/IPaisaCashToAccount/TransferToWallet" name="TransferRequest" message="tns:TransferRequest" />
+      <wsdl:output wsaw:Action="http://services.fdh.co.mw/CashToAccount/v1.0.0/IPaisaCashToAccount/TransferToWalletResponse" name="TransferResponse" message="tns:TransferResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="TransferToOtherWallet">
+      <wsdl:input wsaw:Action="http://services.fdh.co.mw/CashToAccount/v1.0.0/IPaisaCashToAccount/TransferToOtherWallet" name="TransferRequest" message="tns:TransferRequest" />
+      <wsdl:output wsaw:Action="http://services.fdh.co.mw/CashToAccount/v1.0.0/IPaisaCashToAccount/TransferToOtherWalletResponse" name="TransferResponse" message="tns:TransferResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="VerifyAccountNumber">
+      <wsdl:input wsaw:Action="http://services.fdh.co.mw/CashToAccount/v1.0.0/IPaisaCashToAccount/VerifyAccountNumber" name="VerifyAccountNumberRequest" message="tns:VerifyAccountNumberRequest" />
+      <wsdl:output wsaw:Action="http://services.fdh.co.mw/CashToAccount/v1.0.0/IPaisaCashToAccount/VerifyAccountNumberResponse" name="VerifyAccountNumberResponse" message="tns:VerifyAccountNumberResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="VerifyWalletNumber">
+      <wsdl:input wsaw:Action="http://services.fdh.co.mw/CashToAccount/v1.0.0/IPaisaCashToAccount/VerifyWalletNumber" name="VerifyWalletNumberRequest" message="tns:VerifyWalletNumberRequest" />
+      <wsdl:output wsaw:Action="http://services.fdh.co.mw/CashToAccount/v1.0.0/IPaisaCashToAccount/VerifyWalletNumberResponse" name="VerifyWalletNumberResponse" message="tns:VerifyWalletNumberResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="QueryTransaction">
+      <wsdl:input wsaw:Action="http://services.fdh.co.mw/CashToAccount/v1.0.0/IPaisaCashToAccount/QueryTransaction" name="QueryTransactionRequest" message="tns:QueryTransactionRequest" />
+      <wsdl:output wsaw:Action="http://services.fdh.co.mw/CashToAccount/v1.0.0/IPaisaCashToAccount/QueryTransactionResponse" name="QueryTransactionResponse" message="tns:QueryTransactionResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="GetBalance">
+      <wsdl:input wsaw:Action="http://services.fdh.co.mw/CashToAccount/v1.0.0/IPaisaCashToAccount/GetBalance" name="GetBalanceRequest" message="tns:GetBalanceRequest" />
+      <wsdl:output wsaw:Action="http://services.fdh.co.mw/CashToAccount/v1.0.0/IPaisaCashToAccount/GetBalanceResponse" name="GetBalanceResponse" message="tns:GetBalanceResponse" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="BasicHttpBinding_IPaisaCashToAccount" type="tns:IPaisaCashToAccount">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetSessionToken">
+      <soap:operation soapAction="http://services.fdh.co.mw/CashToAccount/v1.0.0/IPaisaCashToAccount/GetSessionToken" style="document" />
+      <wsdl:input name="GetSessionTokenRequest">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetSessionTokenResponse">
+        <soap:header message="tns:GetSessionTokenResponse_Headers" part="ResponseHeader" use="literal" />
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ExpireSessionToken">
+      <soap:operation soapAction="http://services.fdh.co.mw/CashToAccount/v1.0.0/IPaisaCashToAccount/ExpireSessionToken" style="document" />
+      <wsdl:input name="ExpireSessionTokenRequest">
+        <soap:header message="tns:ExpireSessionTokenRequest_Headers" part="RequestHeader" use="literal" />
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ExpireSessionTokenResponse">
+        <soap:header message="tns:ExpireSessionTokenResponse_Headers" part="ResponseHeader" use="literal" />
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="TransferToAccount">
+      <soap:operation soapAction="http://services.fdh.co.mw/CashToAccount/v1.0.0/IPaisaCashToAccount/TransferToAccount" style="document" />
+      <wsdl:input name="TransferRequest">
+        <soap:header message="tns:TransferRequest_Headers" part="RequestHeader" use="literal" />
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="TransferResponse">
+        <soap:header message="tns:TransferResponse_Headers" part="ResponseHeader" use="literal" />
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="TransferToWallet">
+      <soap:operation soapAction="http://services.fdh.co.mw/CashToAccount/v1.0.0/IPaisaCashToAccount/TransferToWallet" style="document" />
+      <wsdl:input name="TransferRequest">
+        <soap:header message="tns:TransferRequest_Headers" part="RequestHeader" use="literal" />
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="TransferResponse">
+        <soap:header message="tns:TransferResponse_Headers" part="ResponseHeader" use="literal" />
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="TransferToOtherWallet">
+      <soap:operation soapAction="http://services.fdh.co.mw/CashToAccount/v1.0.0/IPaisaCashToAccount/TransferToOtherWallet" style="document" />
+      <wsdl:input name="TransferRequest">
+        <soap:header message="tns:TransferRequest_Headers" part="RequestHeader" use="literal" />
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="TransferResponse">
+        <soap:header message="tns:TransferResponse_Headers" part="ResponseHeader" use="literal" />
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="VerifyAccountNumber">
+      <soap:operation soapAction="http://services.fdh.co.mw/CashToAccount/v1.0.0/IPaisaCashToAccount/VerifyAccountNumber" style="document" />
+      <wsdl:input name="VerifyAccountNumberRequest">
+        <soap:header message="tns:VerifyAccountNumberRequest_Headers" part="RequestHeader" use="literal" />
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="VerifyAccountNumberResponse">
+        <soap:header message="tns:VerifyAccountNumberResponse_Headers" part="ResponseHeader" use="literal" />
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="VerifyWalletNumber">
+      <soap:operation soapAction="http://services.fdh.co.mw/CashToAccount/v1.0.0/IPaisaCashToAccount/VerifyWalletNumber" style="document" />
+      <wsdl:input name="VerifyWalletNumberRequest">
+        <soap:header message="tns:VerifyWalletNumberRequest_Headers" part="RequestHeader" use="literal" />
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="VerifyWalletNumberResponse">
+        <soap:header message="tns:VerifyWalletNumberResponse_Headers" part="ResponseHeader" use="literal" />
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QueryTransaction">
+      <soap:operation soapAction="http://services.fdh.co.mw/CashToAccount/v1.0.0/IPaisaCashToAccount/QueryTransaction" style="document" />
+      <wsdl:input name="QueryTransactionRequest">
+        <soap:header message="tns:QueryTransactionRequest_Headers" part="RequestHeader" use="literal" />
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="QueryTransactionResponse">
+        <soap:header message="tns:QueryTransactionResponse_Headers" part="ResponseHeader" use="literal" />
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetBalance">
+      <soap:operation soapAction="http://services.fdh.co.mw/CashToAccount/v1.0.0/IPaisaCashToAccount/GetBalance" style="document" />
+      <wsdl:input name="GetBalanceRequest">
+        <soap:header message="tns:GetBalanceRequest_Headers" part="RequestHeader" use="literal" />
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="GetBalanceResponse">
+        <soap:header message="tns:GetBalanceResponse_Headers" part="ResponseHeader" use="literal" />
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="PaisaCashToAccount">
+    <wsdl:port name="BasicHttpBinding_IPaisaCashToAccount" binding="tns:BasicHttpBinding_IPaisaCashToAccount">
+      <soap:address location="http://172.25.130.182:8090/" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>
