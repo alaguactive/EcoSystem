@@ -1036,6 +1036,7 @@
     <Content Include="assets\images\logo\Logo.svg" />
     <Content Include="assets\images\logo\logo1.png" />
     <Content Include="assets\images\logo\logo_dark.png" />
+    <Content Include="assets\images\logo\no-preview.png" />
     <Content Include="assets\images\logo\Vector.ico" />
     <Content Include="assets\images\logo\Vector.png" />
     <Content Include="assets\images\logo\Vector1.png" />

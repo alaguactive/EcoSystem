@@ -73,10 +73,11 @@
 .appScreen img {
     border: 3px solid #DFE0E6;
     border-radius: 35px;
-    height: 100%;
-    height: 600px;
-    width: 320px;
-    max-width: 320px;
+    height: 375px;
+    width: 230px;
+    max-width: 300px;
+    max-height: 400px;
+    padding : 5px ;
     object-fit: contain;
 }
 .screenInformations span,
@@ -589,13 +590,35 @@
   padding: 0;
 }
 
-#asideBar{
-  overflow: hidden;
+#asideBar {
+    height: 500px;
+    overflow: hidden;
 }
 
 #asideBar:hover{
-  height: 630px;
+  height: 500px;
   overflow: auto;
+}
+
+#av__appMainFeaturesList {
+    height: 500px;
+    overflow: hidden;
+}
+
+    #av__appMainFeaturesList:hover {
+        height: 500px;
+        overflow: auto;
+    }
+
+
+.feature-description {
+    height: 375px;
+    overflow: hidden;
+}
+
+#feature-description:hover {
+    height: 375px;
+    overflow: auto;
 }
 
 ::-webkit-scrollbar {
@@ -693,7 +716,7 @@
   flex-direction: column;
 }
 .screenInformations {
-  padding: 10px 0 0 0 !important;
+  padding: 5px 0 0 0 !important;
   text-align: left;
 }
 .appScreen img { width: 100%; }
