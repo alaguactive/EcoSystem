@@ -1,0 +1,171 @@
+
+
+ .logo_button{
+    display: flex;
+    justify-content: space-between;
+}
+
+.appstore{
+    width: 170px;
+    height: 80px;
+}
+
+.icofont-play-alt-1{
+    color: blue;
+}
+
+#headerButton{
+    border: 1px solid black;
+    border-radius: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#headerButton:hover{
+    color: white;
+    background-color: black;
+}
+
+a{
+    color: white;
+    letter-spacing: 0px;
+}
+
+a:hover{
+    color: white;
+}
+
+#android_button, #apple_button{
+    background-color: #7e7e7e;
+    border-radius: 5px;
+}
+
+#android_button:hover , #apple_button:hover {
+    background-color: black;
+}
+
+.bgimg {
+    background: url(../images/login/login_bg.jpg);
+    background-position: bottom;
+    background-size: cover;
+}
+
+footer{
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+}
+
+.headerButton{
+    position: relative;
+}
+
+.collapse{
+    padding: 5px;
+    border: none;
+    border-radius: 5px 5px 15px 15px;
+}
+
+.btn-link{
+    border: none;
+}
+
+@media screen and (max-width: 480px) {
+    .card-header {
+      padding: 0;
+    }
+    .default-according .card .card-body{
+        padding: 0;
+        border: 0;
+    }
+    #footerbody{
+        display: flex;
+        flex-direction: column;
+    }
+    #footerbody a{
+        margin: 7px;
+
+    }
+    #pills-icontab li{
+        margin: 10px 0;
+    }
+    .default-according .card {
+        margin-bottom: 20px;
+    }
+    footer{
+        padding: 5px;
+        position: relative;
+        bottom: 0;
+    }
+    #footerbody{
+        display: flex;
+        flex-direction: row;
+    }
+    .connections{
+        font-size: 15px;
+    }
+    .btn{
+        padding: 3px 10px;
+    }
+    footer a{
+        width: 48%;
+        font-size: 12px;
+    }
+    #pills-icontab{
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .nav-pills li {
+        width: 45%;
+    }
+
+    #accordionicon .card{
+        margin: 0;
+    }
+
+    #accordionicon .card-header {
+        padding: 0;
+    }
+    .card-body{
+        padding: 10px;
+    }
+    .comingsoon{
+        padding: 0;
+        min-height: 65vh;
+    }
+    footer{
+        padding: 10px;
+    }
+    .card{
+        margin: 0;
+    }
+    .nav-link{
+        padding: 5px;
+    }
+    .playstore{
+        font-size: 12px;
+    }
+    #collapse14 .card-body{
+        margin: 7px 0;
+    }
+  }
+
+#contactUs, #connect {
+    border: 1px solid blue;
+    border-radius: 10px;
+}
+
+#contactUs i, #connect i {
+    color: blue;
+}
+
+#contactUs:hover , #connect:hover {
+    color:white;
+    background-color: blue;
+}
+
+#contactUs:hover i, #connect:hover i {
+    color:white;
+}
