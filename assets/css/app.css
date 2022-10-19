@@ -188,11 +188,6 @@ footer{
     color: blue;
 }
 
-#contactUs:hover , #connect:hover {
-    color:white;
-    background-color: blue;
-}
-
 #contactUs:hover i, #connect:hover i {
     color:white;
 }
