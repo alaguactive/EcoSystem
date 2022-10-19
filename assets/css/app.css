@@ -77,7 +77,7 @@ footer{
     #pills-icontab{
         display: flex;
         flex-direction: row;
-        margin: 10px 0;
+        margin-top: 10px;
     }
     .default-according .card .card-body {
         border: none;
