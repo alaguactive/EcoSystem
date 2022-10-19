@@ -92,16 +92,16 @@
         <!-- Page Sidebar Start-->
         <div class="sidebar-wrapper">
           <div>
-            <div class="logo-wrapper"><a href="index.html"><img class="img-fluid for-light logoAV" src="../assets/images/logo/logoAV.png" alt=""><img class="img-fluid for-dark" src="../assets/images/logo/logo_dark.png" alt=""></a>
+            <div class="logo-wrapper"><a href="index.html"><img class="img-fluid for-light" src="../assets/images/logo/Vector.png" alt=""><img class="img-fluid for-dark" src="../assets/images/logo/logo_dark.png" alt=""></a>
               <div class="back-btn"><i class="fa fa-angle-left"></i></div>
               <div class="toggle-sidebar"><i class="status_toggle middle sidebar-toggle" data-feather="grid"> </i></div>
             </div>
-            <div class="logo-icon-wrapper"><a href="index.html"><img class="img-fluid" src="../assets/images/logo/Vector.png" alt=""></a></div>
+            <div class="logo-icon-wrapper"><a href="index.html"><img class="img-fluid" src="../assets/images/logo/Vector.png" style="width: 60px; height: 40px;" alt=""></a></div>
             <nav class="sidebar-main">
               <div class="left-arrow" id="left-arrow"><i data-feather="arrow-left"></i></div>
               <div id="sidebar-menu">
                 <ul class="sidebar-links" id="simple-bar">
-                  <li class="back-btn"><a href="index.html"><img class="img-fluid" src="../assets/images/logo/Vector.png" alt=""></a>
+                  <li class="back-btn"><a href="index.html"><img class="img-fluid" src="../assets/images/logo/Vector.png" style="width: 60px; height: 40px;" alt=""></a>
                     <div class="mobile-back text-end"><span>Back</span><i class="fa fa-angle-right ps-2" aria-hidden="true"></i></div>
                   </li>
                   <li class="sidebar-list">
@@ -160,7 +160,7 @@
           <div class="container-fluid">
             <div class="email-wrap bookmark-wrap">
               <div class="row">
-                <div class="col-xl-3 box-col-6">
+                <div class="col-xl-3 box-col-6" id="asideBar" style="height: 600px;">
                   <div class="email-left-aside">
                     <div class="card">
                       <div class="card-body">
@@ -174,39 +174,60 @@
                 <div class="col-xl-9 col-md-12 box-col-12">
                   <div class="card mb-5">
                     <div class="card-body">
-                      <div class="tab-content" id="pills-icontabContent">
+                      <div class="tab-content feature-description" id="pills-icontabContent">
                         <div class="tab-pane fade show active" id="pills-iconhome" role="tabpanel" aria-labelledby="pills-iconhome-tab">
-                            <div id="av__appMainFeaturesList">
+                            <div class="feature-description" id="av__appMainFeaturesList" >
+
                               
                                 <div class="text-center">
 
-                                    <h2>No Feature Selected</h2>
-                                    <p>Start by picking features from the left panel</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="tab-pane fade" id="pills-iconprofile" role="tabpanel" aria-labelledby="pills-iconprofile-tab">
-                          <p class="mb-0 m-t-30">Desktop</p>
-                        </div>
+                                                      <h2>No Feature Selected</h2>
+                                                      <p>Start by picking features from the left panel</p>
+                                                  </div>
+                                              </div>
+                                          </div>
+                                          <div class="tab-pane fade" id="pills-iconprofile" role="tabpanel" aria-labelledby="pills-iconprofile-tab">
+                                              <p class="mb-0 m-t-30">Desktop</p>
+                                          </div>
+                                      </div>
+                                      <ul class="nav nav-pills justify-content-center mt-5" id="pills-icontab" role="tablist">
+                                          <li class="nav-item"><a class="nav-link active" id="pills-iconhome-tab" data-bs-toggle="pill" href="#pills-iconhome" role="tab" aria-controls="pills-iconhome" aria-selected="true"><i class="icofont icofont-smart-phone"></i>Mobile</a></li>
+                                          <li class="nav-item" data-container="body" data-bs-toggle="tooltip" data-bs-placement="top" title="Coming Soon"><a class="nav-link" id="pills-iconprofile-tab" href="javascript:void(0);"><i class="icofont icofont-laptop"></i>Desktop</a></li>
+                                      </ul>
+                                  </div>
+                                  <!--<div class="card-footer text-end">
+                                      <button class="btn btn-primary" id="av__buildApp">Continue Build</button>
+                                      <a class="btn btn-secondary" href="appcategory.html">Back</a>
+                                  </div>-->
+                              </div>
+                          </div>
                       </div>
-                      <ul class="nav nav-pills justify-content-center mt-5" id="pills-icontab" role="tablist">
-                        <li class="nav-item"><a class="nav-link active" id="pills-iconhome-tab" data-bs-toggle="pill" href="#pills-iconhome" role="tab" aria-controls="pills-iconhome" aria-selected="true"><i class="icofont icofont-smart-phone"></i>Mobile</a></li>
-                        <li class="nav-item" data-container="body" data-bs-toggle="tooltip" data-bs-placement="top" title="Coming Soon"><a class="nav-link" id="pills-iconprofile-tab" href="javascript:void(0);"><i class="icofont icofont-laptop"></i>Desktop</a></li>
-                      </ul>
-                    </div>
-                    <div class="card-footer text-end">
-                      <button class="btn btn-primary" id="av__buildApp">Continue Build</button>
-                      <a class="btn btn-secondary" href="appcategory.html">Back</a>
-                    </div>
                   </div>
-                </div>
               </div>
-            </div>
+              <!-- Container-fluid Ends-->
           </div>
-          <!-- Container-fluid Ends-->
-        </div>
-        <!-- footer start-->
-        
+          <div class="container-fluid fixedButton">
+              <div class="row fixedRow">
+                  <div class="col-xl-12 col-md-12 box-col-12 fixedBuildButton">
+                      <div class="row" id="fixedBuildButtonRow">
+                          <div class="col-sm-12 col-xl-12">
+                              <div class="card" style="border-radius: 0;">
+                                  <div class="card-footer text-end">
+                                      <button class="btn btn-primary" id="av__buildApp">Continue Build</button>
+                                      <a class="btn btn-secondary" href="appcategory.html">Back</a>
+                                  </div>
+                                  <!--<div class="card-body text-end">
+        <a class="btn btn-primary" onclick="buildnow()">Build Now</a>
+        <a class="btn btn-secondary" href="appcategory.html">Cancel</a>
+    </div>-->
+                              </div>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+          <!-- footer start-->
+
       </div>
     </div>
     <footer class="footer">
