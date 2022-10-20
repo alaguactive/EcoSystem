@@ -1867,6 +1867,7 @@
     <Content Include="assets\video\backend.mp4" />
     <Content Include="assets\video\bulkpayments.mp4" />
     <Content Include="assets\video\business-acc.mp4" />
+    <Content Include="assets\video\camelcash.mp4" />
     <Content Include="assets\video\megawallet.mp4" />
     <Content Include="assets\video\motomoney-inprogress.mp4" />
     <Content Include="assets\video\motomoney.mp4" />
