@@ -1865,6 +1865,7 @@
     <Content Include="assets\video\agency.mp4" />
     <Content Include="assets\video\auth-bg.mp4" />
     <Content Include="assets\video\backend.mp4" />
+    <Content Include="assets\video\bulkpayments.mp4" />
     <Content Include="assets\video\business-acc.mp4" />
     <Content Include="assets\video\megawallet.mp4" />
     <Content Include="assets\video\motomoney-inprogress.mp4" />
