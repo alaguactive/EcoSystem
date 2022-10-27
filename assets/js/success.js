@@ -46,14 +46,31 @@ $.ajax(config).done(function (response) {
   </div>`;
   $('#av__QRDisplay').html(htmlElement);
 
-  var htmlButton = `<div class="card">
+    var htmlButton = ''
+
+    if (device == 'android') {
+
+        var htmlButton = `<div class="card">
   <div class="card-body">
     <ul class="nav nav-pills justify-content-center fd-row mt-5 tab-pane fade show active" id="pills-icontab" role="tablist">
-      <li class="nav-item" id="android_button"><a class="nav-link active" id="pills-iconhome-tab" data-bs-toggle="pill" href="#pills-iconhome" role="tab" aria-controls="pills-iconhome" aria-selected="true"><i class="icofont icofont-smart-phone"></i>Android</a></li>
-      <li class="nav-item" id="apple_button"><a class="nav-link" id="pills-iconhome-tab" data-bs-toggle="pill" href="#pills-iconhome" role="tab" aria-controls="pills-iconhome" aria-selected="true"><i class="icofont icofont-brand-apple"></i>Apple</a></li>
+      <li class="nav-item" id="android_button" onclick="downloadQr(1)"><a class="nav-link active" id="pills-iconhome-tab-android" data-bs-toggle="pill" href="#pills-iconhome" role="tab" aria-controls="pills-iconhome" aria-selected="true"><i class="icofont icofont-smart-phone"></i>Android</a></li>
+      <li class="nav-item" id="apple_button" onclick="downloadQr(2)"><a class="nav-link" id="pills-iconhome-tab-apple" data-bs-toggle="pill" href="#pills-iconhome" role="tab" aria-controls="pills-iconhome" aria-selected="true"><i class="icofont icofont-brand-apple" ></i>Apple</a></li>
     </ul>
   </div>
 </div>`;
+
+    }
+    else if (device == 'apple') {
+        var htmlButton = `<div class="card">
+  <div class="card-body">
+    <ul class="nav nav-pills justify-content-center fd-row mt-5 tab-pane fade show active" id="pills-icontab" role="tablist">
+      <li class="nav-item" id="android_button" onclick="downloadQr(1)"><a class="nav-link" id="pills-iconhome-tab-android" data-bs-toggle="pill" href="#pills-iconhome" role="tab" aria-controls="pills-iconhome" aria-selected="true"><i class="icofont icofont-smart-phone"></i>Android</a></li>
+      <li class="nav-item" id="apple_button" onclick="downloadQr(2)"><a class="nav-link active" id="pills-iconhome-tab-apple" data-bs-toggle="pill" href="#pills-iconhome" role="tab" aria-controls="pills-iconhome" aria-selected="true"><i class="icofont icofont-brand-apple" ></i>Apple</a></li>
+    </ul>
+  </div>
+</div>`;
+    }
+
 $('#phonePreview').html(htmlButton);
 });
 }
@@ -78,3 +95,18 @@ $("#apple_button").on("click", function () {
   console.log("hey2");
 });
 });
+
+
+function downloadQr(device)
+{
+    var devicename=''
+    if (device == 1) {
+        devicename = 'android'
+      
+    }
+    else if (device == 2) {
+        devicename = 'apple'
+    }
+    downloadApplication(localStorage.getItem('appReferenceId'), devicename);
+    
+}
