@@ -76,14 +76,23 @@ $('#phonePreview').html(htmlButton);
 }
 
 $(function () {
+  console.log("work")
+  console.log(localStorage.getItem('appReferenceId'),'android')
+  console.log(localStorage.getItem('appReferenceId'),'apple')
 downloadApplication(localStorage.getItem('appReferenceId'),'android');
 $("#android_button").on("click", function () {
+  console.log("hello");
+  alert("working");
   var appReferenceId = localStorage.getItem('appReferenceId');
   downloadApplication(appReferenceId,'android');
+  console.log("hey");
 });
 $("#apple_button").on("click", function () {
+  console.log("hello2");
+  alert("notworking");
   var appReferenceId = localStorage.getItem('appReferenceId');
   downloadApplication(appReferenceId,'apple');
+  console.log("hey2");
 });
 });
 
